@@ -1,45 +1,68 @@
-### T09-1: Getting Started with GitHub Team
+---
 
-**Project:** Data Visualisation Team Repository
+## 🧭 COS30045 Data Visualisation
 
-**Task:** T09-1 – Getting Started with GitHub Team
+### **T09-1: Getting Started with GitHub Team**
 
-**Unit:** COS30045 Data Visualisation
+---
 
-**Team Name:** DV03_T25
+### 📘 **Project Overview**
+
+This exercise introduces teamwork using GitHub for version control and collaboration.
+The objective is to practise setting up a shared team repository, organising folders, and preparing for coordinated development in future project work.
+
+---
+
+### 👥 **Team Information**
+
+**Team Name:** `DV03_T25`
 **Team Members:**
 
-* Mohammad Harith Faqrie (Project Manager)
-* Alisya
-* Rasyidah
+* **Mohammad Harith Faqrie Bin Mohammad Shamsuri** — Project Manager
+* **Alisya Binti Masebak**
+* **Rasyidah Binti Roslan**
 
 ---
 
-### 🔍 Overview
+### 🧱 **Repository Setup**
 
-This exercise focuses on setting up a shared GitHub team repository to practise collaboration for the Data Visualisation Project.
-The goal is to understand the basic workflow of version control in a team environment.
+The GitHub repository has been successfully created by **Harith**, who also invited the teammate as a collaborator through the GitHub website.
+The repository will serve as the shared workspace for the team’s Data Visualisation Project.
 
 ---
 
-### 🪜 Steps Completed
+### 🗂️ **Folder Structure**
 
-**1. Repository Setup**
-
-* Harith created a new GitHub repository on GitHub and invited the teammate as a collaborator.
-* The repository will be used for the upcoming Data Visualisation Project.
-
-**2. Folder Structure**
-The basic folder structure has been set up as follows:
+The initial folder structure has been organised to provide a clean starting point for future development:
 
 ```
-index.html
-/js
-/css
-/data
-/assets
+📁 project-root/
+│
+├── index.html
+├── css/
+├── js/
+├── data/
+└── assets/
 ```
 
-This structure provides a foundation for the team to start organising their project files for development.
+This layout ensures files are well structured and ready for collaborative coding and version management.
 
+---
 
+### 🚧 **Next Steps**
+
+The team will:
+
+* Plan upcoming development tasks and assign roles.
+* Create feature branches for individual work.
+* Practise the pull request and review workflow once the planning phase is finalised.
+
+---
+
+### ✅ **Current Progress Status**
+
+✔️ Repository created and shared
+✔️ Folder structure set up
+⏳ Awaiting next steps (task planning and branching)
+
+---
