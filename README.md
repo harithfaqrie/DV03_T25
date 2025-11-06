@@ -1,19 +1,19 @@
 ---
 
-## 🧭 COS30045 Data Visualisation
+## COS30045 Data Visualisation
 
 ### **T09-1: Getting Started with GitHub Team**
 
 ---
 
-### 📘 **Project Overview**
+### **Project Overview**
 
 This exercise introduces teamwork using GitHub for version control and collaboration.
 The objective is to practise setting up a shared team repository, organising folders, and preparing for coordinated development in future project work.
 
 ---
 
-### 👥 **Team Information**
+### **Team Information**
 
 **Team Name:** `DV03_T25`
 **Team Members:**
@@ -24,19 +24,19 @@ The objective is to practise setting up a shared team repository, organising fol
 
 ---
 
-### 🧱 **Repository Setup**
+### **Repository Setup**
 
 The GitHub repository has been successfully created by **Harith**, who also invited the teammate as a collaborator through the GitHub website.
 The repository will serve as the shared workspace for the team’s Data Visualisation Project.
 
 ---
 
-### 🗂️ **Folder Structure**
+### **Folder Structure**
 
 The initial folder structure has been organised to provide a clean starting point for future development:
 
 ```
-📁 project-root/
+project-root/
 │
 ├── index.html
 ├── css/
@@ -49,7 +49,7 @@ This layout ensures files are well structured and ready for collaborative coding
 
 ---
 
-### 🚧 **Next Steps**
+### **Next Steps**
 
 The team will:
 
@@ -59,10 +59,12 @@ The team will:
 
 ---
 
-### ✅ **Current Progress Status**
+### **Current Progress Status**
 
-✔️ Repository created and shared
-✔️ Folder structure set up
-⏳ Awaiting next steps (task planning and branching)
+- Repository created and shared
+
+- Folder structure set up
+
+- Awaiting next steps (task planning and branching)
 
 ---
