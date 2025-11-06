@@ -1,7 +1,9 @@
-### T09-1: Getting Started with GitHub Team**
+### T09-1: Getting Started with GitHub Team
 
 **Project:** Data Visualisation Team Repository
+
 **Task:** T09-1 – Getting Started with GitHub Team
+
 **Unit:** COS30045 Data Visualisation
 
 **Team Name:** DV03_T25
