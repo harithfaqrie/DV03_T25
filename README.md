@@ -20,8 +20,9 @@ The objective is to practise setting up a shared team repository, organising fol
 **Team Members:**
 
 * **Mohammad Harith Faqrie Bin Mohammad Shamsuri** — Project Manager
-* **Alisya Binti Masebak**
+* **Alisya Binti Mohd Masebak**
 * **Rasyidah Binti Roslan**
+
 
 ---
 
