@@ -8,10 +8,25 @@
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="nav-left"><a href="index.html" class="nav-logo">Home</a></div>
-    <div class="nav-right"><a href="stackedarea.html">Trends</a> <a href="choropleth.html">Map</a></div>
-  </nav>
+  <!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="index.html" class="nav-logo">Home</a>
+    </div>
+
+    <div class="nav-right">
+        <div class="dropdown">
+            <button class="dropbtn">Dashboard ▼</button>
+            <div class="dropdown-content">
+                <a href="choropleth.html">Choropleth Map</a>
+                <a href="stackedarea.html">Stacked Area Chart</a>
+                <a href="barchart.html">Age Group Bar Chart</a>
+            </div>
+        </div>
+
+        <a href="about.html">About</a>
+    </div>
+</nav>
 
   <main class="dashboard-page">
     <h1>Age Group Fines — Who receives the most fines?</h1>
