@@ -1,0 +1,267 @@
+:root{
+  --bg-1: #f6f9fb;
+  --bg-2: #e9f0f6;
+  --card: #ffffff;
+  --accent: #0b6cff;
+  --muted: #6b7280;
+  --glass: rgba(255,255,255,0.7);
+  --shadow: 0 6px 18px rgba(11,108,255,0.08);
+  --radius: 12px;
+  --max-width: 1100px;
+  --gap: 20px;
+  font-size: 16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  color:#0f1724;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding:32px 16px;
+  display:flex;
+  justify-content:center;
+}
+
+/* page wrapper */
+main, header, nav, footer{
+  width:100%;
+  max-width:var(--max-width);
+}
+
+/* header */
+header{
+  background: linear-gradient(90deg, rgba(11,108,255,0.12), rgba(6,214,175,0.06));
+  padding:20px 28px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+
+  /* make header horizontal */
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+header h1{
+  margin:0;
+  font-size:1.25rem;
+  letter-spacing:-0.2px;
+  line-height:1.1;
+}
+header p{
+  margin:0;
+  color:var(--muted);
+  font-weight:500;
+  margin-left:8px;
+  white-space:nowrap;
+}
+/* ensure nav stays below header on narrow screens */
+@media (max-width:700px){
+  header{
+    padding:16px;
+  }
+  header h1{font-size:1.05rem}
+  header p{width:100%;margin-top:6px;white-space:normal}
+}
+
+/* header — horizontal layout (title left, subtitle right) */
+header{
+  background: linear-gradient(90deg, rgba(11,108,255,0.08), rgba(6,214,175,0.04));
+  padding:14px 20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:12px;
+
+  display:flex;
+  align-items:center;          /* vertically center items */
+  justify-content:space-between; /* push subtitle to the right */
+  gap:16px;
+  flex-wrap:wrap;             /* allow wrap on very small screens */
+}
+
+/* make title take available space, subtitle stays compact on the right */
+header h1{
+  margin:0;
+  font-size:1.25rem;
+  letter-spacing:-0.2px;
+  line-height:1.1;
+  flex:1 1 auto; /* grow/shrink to fill row */
+  min-width:0;    /* allow truncation if necessary on small screens */
+}
+header p{
+  margin:0;
+  color:var(--muted);
+  font-weight:500;
+  flex:0 0 auto;  /* keep subtitle compact */
+  align-self:center;
+  white-space:nowrap;
+  margin-left:12px;
+}
+
+/* Navigation — horizontal menu, consistent spacing */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin:10px 0 20px;
+  flex-wrap:wrap;
+}
+
+/* nicer link pills — remove visual reliance on '|' characters in HTML */
+nav a{
+  text-decoration:none;
+  color:var(--accent);
+  background:transparent;
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid transparent;
+  font-weight:600;
+  transition:all .16s ease;
+}
+nav a:hover, nav a:focus{
+  background:var(--card);
+  border-color:rgba(11,108,255,0.08);
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(11,108,255,0.04);
+}
+
+/* keep a compact header on small screens */
+@media (max-width:700px){
+  header{
+    padding:12px 14px;
+  }
+  header h1{font-size:1.05rem}
+  header p{width:100%;margin-top:6px;white-space:normal;flex:1 1 100%}
+  nav{justify-content:center}
+}
+
+/* nav */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:12px 0 22px;
+}
+nav a{
+  text-decoration:none;
+  color:var(--accent);
+  background:transparent;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid transparent;
+  font-weight:600;
+  transition:all .18s ease;
+}
+nav a:hover, nav a:focus{
+  background:var(--card);
+  border-color:rgba(11,108,255,0.12);
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(11,108,255,0.06);
+}
+
+/* NAV: horizontal, no bullets, keyboard friendly */
+nav{ width:100%; max-width:var(--max-width); margin:8px auto 20px; padding:0 12px; }
+nav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:12px;
+  justify-content:center; /* center the menu */
+  align-items:center;
+  flex-wrap:wrap;
+}
+nav ul li{ margin:0; }
+nav ul li a{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:8px;
+  text-decoration:none;
+  color:var(--accent);
+  font-weight:600;
+  transition: background .18s ease, transform .12s ease, color .18s ease;
+  border:1px solid transparent;
+}
+nav ul li a:hover,
+nav ul li a:focus{
+  background:rgba(11,108,255,0.06);
+  color:var(--accent);
+  transform:translateY(-2px);
+  outline:none;
+  box-shadow:0 8px 18px rgba(11,108,255,0.04);
+}
+nav ul li a.active{
+  background:var(--card);
+  color:var(--accent);
+  border-color:rgba(11,108,255,0.08);
+}
+
+/* layout */
+main{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:var(--gap);
+  margin-bottom:20px;
+}
+
+/* sections styling */
+section{
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,252,0.9));
+  padding:18px;
+  border-radius:12px;
+  box-shadow: 0 6px 18px rgba(13,24,40,0.04);
+}
+section h2{margin:0 0 6px 0;font-size:1.1rem}
+section p{margin:0 0 12px;color:var(--muted)}
+
+/* charts */
+#trendChart, #barChart, #methodChart{
+  min-height:340px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,1), rgba(247,249,252,1));
+  padding:14px;
+  box-shadow: 0 8px 20px rgba(7,15,30,0.03) inset;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+}
+
+/* card-like small screens stacking */
+@media (min-width:900px){
+  main{
+    grid-template-columns: 1fr 420px;
+    align-items:start;
+  }
+  /* make trend chart more prominent on left */
+  #trend{ grid-column: 1 / 2; }
+}
+
+/* footer */
+footer{
+  margin-top:8px;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.9rem;
+}
+footer p{margin:6px 0}
+
+/* utilities for accessibility and focus */
+a:focus, button:focus, input:focus{
+  outline:3px solid rgba(11,108,255,0.12);
+  outline-offset:2px;
+}
+
+/* small detail: responsive headings */
+@media (max-width:420px){
+  header{padding:18px}
+  header h1{font-size:1.15rem}
+  nav{flex-wrap:wrap}
+  #trendChart, #barChart, #methodChart{min-height:240px}
+}

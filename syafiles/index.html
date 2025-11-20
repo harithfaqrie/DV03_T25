@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Phone Use Enforcement – Data Visualisation</title>
+
+  <!-- D3.js Library -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <!-- Add stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <h1>Mobile Phone Use Enforcement in Australia (2008–2024)</h1>
+    <p>Exploring BITRE Road Safety Enforcement Data</p>
+  </header>
+
+  <!-- add a semantic nav (replace any pipe-separated links) -->
+  <nav>
+    <ul>
+      <li><a href="#overview" class="active">Overview</a></li>
+      <li><a href="#trend">Trends</a></li>
+      <li><a href="#comparison">Jurisdiction Comparison</a></li>
+      <li><a href="#method">Detection Methods</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Overview Section -->
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>
+        This dashboard visualises enforcement data on <strong>mobile phone use while driving</strong> in Australia, 
+        using BITRE’s 2008–2024 dataset. It helps users explore trends, compare jurisdictions, and examine detection methods 
+        related to mobile phone offences.
+      </p>
+    </section>
+
+    <!-- Trend Over Time -->
+    <section id="trend">
+      <h2>Trend Over Time</h2>
+      <p>Line chart showing total mobile phone use fines from 2008–2024.</p>
+      <div id="trendChart"></div>
+    </section>
+
+    <!-- Jurisdiction Comparison -->
+    <section id="comparison">
+      <h2>Jurisdiction Comparison</h2>
+      <p>Compare fines per 10,000 licences across states and territories.</p>
+      <div id="barChart"></div>
+    </section>
+
+    <!-- Detection Method Section -->
+    <section id="method">
+      <h2>Detection Method Analysis</h2>
+      <p>Breakdown of camera vs police-issued fines for mobile phone use offences.</p>
+      <div id="methodChart"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data Source: Bureau of Infrastructure and Transport Research Economics (BITRE), 2024</p>
+    <p>Developed by Team DV09_T03 | Swinburne University | COS30045 Data Visualisation</p>
+  </footer>
+
+  <!-- JS File -->
+  <script src="js/main.js"></script>
+</body>
+</html>
