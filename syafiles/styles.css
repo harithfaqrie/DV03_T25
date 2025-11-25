@@ -50,53 +50,114 @@ body {
     border-bottom: 2px solid #ffffff;
 }
 
-/* Dropdown styling */
-.dropdown {
-    position: relative;
-    display: inline-block;
+/* Improve navbar dropdown hover / focus behaviour */
+.nav-right .dropdown { position: relative; display: inline-block; }
+.nav-right .dropbtn {
+  cursor: pointer;
+  padding: 8px 14px;           /* larger hit area for easier hover */
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  font-weight: 700;
 }
 
-.dropbtn {
-    background: #35363a;
-    color: #ffffff;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.2s;
-    font-size: 0.9rem;
+/* dropdown panel - hidden by default, animated on show */
+.nav-right .dropdown-content {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 180px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 8px 20px rgba(11,22,38,0.06);
+  border-radius: 6px;
+  padding: 6px 0;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 1200;
 }
 
-.dropbtn:hover {
-    background: #4a4b50;
+/* show on hover or keyboard focus (accessibility) */
+.nav-right .dropdown:hover .dropdown-content,
+.nav-right .dropdown:focus-within .dropdown-content {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.dropdown-content {
-    display: none;
-    position: absolute;
-    background: #ffffff;
-    min-width: 200px;
-    border-radius: 8px;
-    margin-top: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    overflow: hidden;
+/* Force dropdown panel interior to be light (override dark inheritance) */
+.nav-right .dropdown-content {
+  background: #ffffff !important;
+  color: #111 !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  box-shadow: 0 8px 20px rgba(11,22,38,0.06) !important;
+  border-radius: 8px;
+  padding: 8px 0;
+  -webkit-background-clip: padding-box;
+  background-clip: padding-box;
 }
 
-.dropdown-content a {
-    color: #333;
-    padding: 12px 15px;
-    text-decoration: none;
-    display: block;
-    transition: 0.2s;
-    font-size: 0.9rem;
+/* Ensure all inner elements use the light background / dark text */
+.nav-right .dropdown-content * {
+  background: transparent !important;
+  color: inherit !important;
 }
 
-.dropdown-content a:hover {
-    background: #eef1f6;
+/* Make links clearly visible inside the panel */
+.nav-right .dropdown-content a {
+  background: transparent !important;
+  color: #111 !important;
+  font-weight: 600;
 }
 
-.dropdown:hover .dropdown-content {
-    display: block;
+/* If a large empty area is showing, limit min-height so it looks like a panel */
+.nav-right .dropdown-content { min-width: 180px; min-height: 40px; max-height: 60vh; overflow:auto; }
+
+/* Keep high z-index so panel overlays dark nav correctly */
+.nav-right .dropdown-content { z-index: 1400; }
+
+/* ensure links inside dropdown are easy to click */
+.nav-right .dropdown-content a {
+  display: block;
+  padding: 8px 12px;
+  color: #0f172a;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav-right .dropdown-content a:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* increase hit area around the dropdown so mouse doesn't accidentally close it */
+.nav-right .dropdown,
+.nav-right .dropbtn,
+.nav-right .dropdown-content { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+/* Ensure navbar items (Dashboard/About and dropdown button) are white */
+.navbar .nav-left a,
+.navbar .nav-left .dropbtn,
+.navbar .nav-right a,
+.navbar .nav-right .dropbtn {
+  color: #fff;
+  font-weight: 700; /* keep text bold like About */
+}
+
+/* keep dropdown caret / pseudo elements visible if present */
+.navbar .nav-left .dropbtn::after,
+.navbar .nav-right .dropbtn::after {
+  color: #fff;
+  border-top-color: #fff;
+}
+
+/* preserve hover state contrast */
+.navbar .nav-left a:hover,
+.navbar .nav-left .dropbtn:hover,
+.navbar .nav-right a:hover,
+.navbar .nav-right .dropbtn:hover {
+  color: #fff;
+  opacity: 0.9;
 }
 
 /* ------------------------------------------------------
