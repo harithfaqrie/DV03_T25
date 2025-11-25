@@ -371,99 +371,62 @@ footer {
   padding: 8px;
   box-shadow: 0 6px 18px rgba(11,108,255,0.03);
 }
-
 /* =========================
-   Stacked area chart styles
+   Line plot styles
    ========================= */
-#controls { max-width:1100px; margin: 12px auto; display:flex; gap:8px; align-items:center; }
-#chart { min-height: 480px; max-width:1100px; margin:12px auto; background:#fff; border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(11,108,255,0.03); }
-#chart svg { display:block; height:420px; width:100%; }
-#chart svg .area { stroke: #ffffff; stroke-width: 0.6; fill-opacity: 0.95; }
-.legend-wrap { margin-top:8px; }
-.legend { cursor:pointer; display:inline-flex; align-items:center; gap:6px; margin-right:12px; color:#213547; }
-.tooltip { position: absolute; pointer-events:none; background: rgba(17,24,39,0.9); color:#fff; padding:6px 8px; border-radius:4px; font-size:12px; display:none; z-index:3000; }
-.sa-tooltip { position:absolute; pointer-events:none; background:rgba(17,24,39,0.95); color:#fff; padding:8px 10px; border-radius:6px; font-size:13px; box-shadow:0 6px 18px rgba(2,6,23,0.25); display:none; z-index:3000; }
-.sa-legend .item { margin-right:8px; display:inline-flex; align-items:center; gap:6px; }
-.sa-legend .item .swatch { border:1px solid rgba(0,0,0,0.06); box-shadow:0 1px 0 rgba(255,255,255,0.03) inset; }
-/* ensure overlay text label sits above */
-.age-overlay { pointer-events:none; font-weight:600; }
+/* Line plot specific styles */
+#lp-controls { margin-bottom:12px; }
+#lineplot { min-height:420px; max-width:1100px; margin:12px auto; background:#fff; border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(11,108,255,0.03); }
+.lp-tooltip { position:absolute; pointer-events:none; background: rgba(17,24,39,0.95); color:#fff; padding:8px 10px; border-radius:6px; font-size:13px; box-shadow:0 6px 18px rgba(2,6,23,0.25); display:none; z-index:4000; }
+.lp-panel { display:none; position:relative; margin-top:8px; background:#fff; border-radius:6px; padding:10px; border:1px solid #eee; box-shadow: 0 6px 18px rgba(2,6,23,0.03); max-width:320px; }
+/* theme flourish:apex - subtle light style */
+body.flourish-apex { background:#fafbfd; color:#122; }
+body.flourish-apex .chart-card { background: #fff; box-shadow: 0 10px 30px rgba(13,66,103,0.06); }
+/* legend */
+#lp-legend .lp-leg { user-select:none; padding:6px 8px; border-radius:8px; display:inline-flex; align-items:center; gap:8px; margin-right:6px; }
+#lp-legend .lp-leg:hover { background: rgba(0,0,0,0.02); }
+/* line label style */
+.lp-label { font-weight:600; background:transparent; }
+/* ensure svg lines visible */
+svg .lp-line { vector-effect: non-scaling-stroke; }
+/* Line plot tweaks: bold text + bolder lines + keep external legend */
+#lp-legend .lp-leg div { font-weight:700; color:#122; }
+#lp-legend .lp-leg { padding:6px 8px; border-radius:8px; }
+
+#lineplot svg .lp-line { stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* axis text bold */
+.x-axis text, .y-axis text, .x-axis .tick text, .y-axis .tick text { font-weight:700; fill:#122; }
+.x-axis path, .y-axis path, .x-axis line, .y-axis line { stroke: rgba(0,0,0,0.06); }
+
+/* tooltip and panel fonts bold for headings */
+.lp-tooltip strong, .lp-panel strong { font-weight:700; }
+
+/* keep reset button visible and styled */
+#lp-controls .reset-btn { margin-left:8px; }
+
+/* ensure legend swatch clarity */
+#lp-legend .lp-leg div:first-child { border:1px solid rgba(0,0,0,0.06); box-shadow: none; }
+
+/* endpoint label style (labels on line endpoints) */
+.lp-endlabel {
+  font-weight: 700;
+  font-size: 13px;
+  fill: #222;
+  pointer-events: none;
+  dominant-baseline: middle;
+  white-space: nowrap;
+}
+
+/* small right-side padding allowance so labels remain visible */
+#lineplot { overflow: visible; }
+
+/* keep axis & legend bold */
+.x-axis text, .y-axis text { font-weight:700; }
+#lp-legend .lp-leg div { font-weight:700; }
+
 /* responsive */
-@media (max-width: 700px) {
-  #map svg { height: 320px; }
-  #controls { padding: 6px; gap: 8px; }
-}
-
-@media (max-width: 900px) {
-  #chart svg { height: 360px; }
-  #controls { flex-wrap:wrap; }
-}
-
-/* Bar chart styles for age-group fines */
-#barchart { min-height:420px; max-width:1100px; margin:12px auto; background:#fff; border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(11,108,255,0.03); }
-#barchart svg { display:block; width:100%; height:420px; }
-#barchart .bar { stroke: rgba(0,0,0,0.06); stroke-width: 0.6; }
-.tooltip { position:absolute; pointer-events:none; background: rgba(17,24,39,0.9); color:#fff; padding:6px 8px; border-radius:4px; font-size:12px; display:none; z-index:3000; }
-.bc-summary { font-weight:600; margin-top:8px; }
-/* Filter controls & button styles (for #bcontrols, .filters, legend toggles) */
-.filter-label { font-weight:600; color:#0f172a; margin-right:8px; }
-.filter-select, .filter-btn, .filter-chip {
-  font-size:0.95rem;
-  color:#0f172a;
-  background:#f7f8fa;
-  border:1px solid #d1d5db;
-  padding:8px 10px;
-  border-radius:8px;
-  cursor:pointer;
-  transition: all .12s ease;
-  box-shadow: none;
-  line-height:1;
-}
-.filter-select:focus, .filter-btn:focus, .filter-chip:focus {
-  outline: 3px solid rgba(59,130,246,0.18);
-  outline-offset: 1px;
-  border-color: #3b82f6;
-}
-.filter-select:hover, .filter-btn:hover, .filter-chip:hover {
-  transform: translateY(-2px);
-  border-color:#9ca3af;
-}
-.filter-btn { display:inline-flex; align-items:center; gap:8px; }
-.filter-chip { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; font-weight:600; }
-
-/* active / selected state for filter buttons or legend chips */
-.filter-active, .filter-chip.filter-active {
-  background: #1f6feb;
-  color: #fff;
-  border-color: rgba(0,0,0,0.06);
-  box-shadow: 0 6px 18px rgba(31,111,235,0.12);
-  transform:none;
-}
-
-/* small icon inside filter button (optional) */
-.filter-btn .icon {
-  width:16px; height:16px; display:inline-block; border-radius:3px;
-  background: rgba(0,0,0,0.06);
-}
-
-/* disabled state */
-.filter-btn[disabled], .filter-select[disabled], .filter-chip[disabled] {
-  opacity:0.5; cursor:not-allowed; transform:none;
-}
-
-/* button group spacing */
-.filter-group { display:inline-flex; gap:8px; align-items:center; }
-
-/* Reset button (slightly stronger prominence on filter areas) */
-#bcontrols .reset-btn, .filters .reset-btn {
-  padding:8px 12px;
-  border-radius:8px;
-  background:#ef4444; color:#fff; border:none;
-  box-shadow: 0 6px 14px rgba(239,68,68,0.12);
-}
-#bcontrols .reset-btn:hover, .filters .reset-btn:hover { transform: translateY(-2px); }
-
-/* small responsive adjustments for control buttons */
-@media (max-width:700px) {
-  .filter-select, .filter-btn, .filter-chip { padding:6px 8px; font-size:0.9rem; }
-  .filter-group { gap:6px; }
+@media (max-width:900px) {
+  #lineplot { padding:8px; }
+  #lp-legend .lp-leg div { font-size:12px; }
 }

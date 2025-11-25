@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Young vs Older — Line Plot</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="index.html" class="nav-logo">Home</a>
+    </div>
+
+    <div class="nav-right">
+        <div class="dropdown">
+            <button class="dropbtn">Dashboard ▼</button>
+            <div class="dropdown-content">
+                <a href="choropleth.html">Choropleth Map</a>
+                <a href="lineplot.html">Stacked Area Chart</a>
+                <a href="barchart.html">Age Group Bar Chart</a>
+            </div>
+        </div>
+
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+  <main class="dashboard-page">
+    <h1>Comparison: Young vs Older fines (by jurisdiction)</h1>
+
+    <div id="lp-controls" class="filter-group" style="max-width:1100px;">
+      <button id="lp-reset" class="reset-btn">Reset</button>
+    </div>
+
+    <div class="chart-card" style="max-width:1100px;">
+      <h2>Young vs Older </h2>
+      <div id="lineplot" class="chart-placeholder">[ D3.js LINE PLOT ]</div>
+      <div id="lp-legend" style="margin-top:8px;"></div>
+      <div id="lp-panel" class="lp-panel" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Data Visualisation Project.</p>
+  </footer>
+
+  <script src="lineplot.js"></script>
+</body>
+</html>
+
