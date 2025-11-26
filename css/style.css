@@ -1,0 +1,30 @@
+#mapContainer {
+  background: linear-gradient(180deg, var(--card), #fbfdff);
+  border-radius: 8px;
+}
+
+#mapContainer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.state {
+  cursor: pointer;
+}
+
+.state:hover {
+  opacity: 0.8;
+}
+
+.df-tooltip {
+  position: fixed;
+  pointer-events: none;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 1000;
+}
+
