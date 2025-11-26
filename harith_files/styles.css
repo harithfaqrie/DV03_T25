@@ -1,0 +1,574 @@
+/* Bar chart tooltip style for pastel chart */
+.bc-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #222;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.18);
+  z-index: 4000;
+  min-width: 80px;
+  text-align: left;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  display: none;
+}
+/* Bar chart pastel legend style */
+.bc-leg {
+  user-select: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #f7f7fa;
+  transition: background 0.18s;
+}
+.bc-leg:hover {
+  background: #e6e6f2;
+}
+/* Bar chart legend and panel styles */
+.bc-leg {
+  user-select: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #f7f7fa;
+  transition: background 0.18s;
+}
+.bc-leg:hover {
+  background: #e6e6f2;
+}
+.bc-panel {
+  display: none;
+  position: relative;
+  margin-top: 8px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 10px;
+  border: 1px solid #eee;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.03);
+  max-width: 320px;
+  font-size: 15px;
+  color: #213547;
+}
+/* Bar chart tooltip style */
+.bc-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(17,24,39,0.97);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.18);
+  z-index: 4000;
+  min-width: 80px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: none;
+}
+/* ------------------------------------------------------
+   GLOBAL BASE STYLES
+------------------------------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* ------------------------------------------------------
+   NAVIGATION BAR
+------------------------------------------------------- */
+
+.navbar {
+    background: #1f1f23;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.nav-logo {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.nav-right a {
+    margin-left: 20px;
+    color: #ffffff;
+    text-decoration: none;
+    padding-bottom: 2px;
+    transition: 0.2s;
+}
+
+.nav-right a:hover {
+    border-bottom: 2px solid #ffffff;
+}
+
+/* Improve navbar dropdown hover / focus behaviour */
+.nav-right .dropdown { position: relative; display: inline-block; }
+.nav-right .dropbtn {
+  cursor: pointer;
+  padding: 8px 14px;           /* larger hit area for easier hover */
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  font-weight: 700;
+}
+
+/* dropdown panel - hidden by default, animated on show */
+.nav-right .dropdown-content {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 180px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 8px 20px rgba(11,22,38,0.06);
+  border-radius: 6px;
+  padding: 6px 0;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 1200;
+}
+
+/* show on hover or keyboard focus (accessibility) */
+.nav-right .dropdown:hover .dropdown-content,
+.nav-right .dropdown:focus-within .dropdown-content {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Force dropdown panel interior to be light (override dark inheritance) */
+.nav-right .dropdown-content {
+  background: #ffffff !important;
+  color: #111 !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  box-shadow: 0 8px 20px rgba(11,22,38,0.06) !important;
+  border-radius: 8px;
+  padding: 8px 0;
+  -webkit-background-clip: padding-box;
+  background-clip: padding-box;
+}
+
+/* Ensure all inner elements use the light background / dark text */
+.nav-right .dropdown-content * {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Make links clearly visible inside the panel */
+.nav-right .dropdown-content a {
+  background: transparent !important;
+  color: #111 !important;
+  font-weight: 600;
+}
+
+/* If a large empty area is showing, limit min-height so it looks like a panel */
+.nav-right .dropdown-content { min-width: 180px; min-height: 40px; max-height: 60vh; overflow:auto; }
+
+/* Keep high z-index so panel overlays dark nav correctly */
+.nav-right .dropdown-content { z-index: 1400; }
+
+/* ensure links inside dropdown are easy to click */
+.nav-right .dropdown-content a {
+  display: block;
+  padding: 8px 12px;
+  color: #0f172a;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav-right .dropdown-content a:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* increase hit area around the dropdown so mouse doesn't accidentally close it */
+.nav-right .dropdown,
+.nav-right .dropbtn,
+.nav-right .dropdown-content { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+/* Ensure navbar items (Dashboard/About and dropdown button) are white */
+.navbar .nav-left a,
+.navbar .nav-left .dropbtn,
+.navbar .nav-right a,
+.navbar .nav-right .dropbtn {
+  color: #fff;
+  font-weight: 700; /* keep text bold like About */
+}
+
+/* keep dropdown caret / pseudo elements visible if present */
+.navbar .nav-left .dropbtn::after,
+.navbar .nav-right .dropbtn::after {
+  color: #fff;
+  border-top-color: #fff;
+}
+
+/* preserve hover state contrast */
+.navbar .nav-left a:hover,
+.navbar .nav-left .dropbtn:hover,
+.navbar .nav-right a:hover,
+.navbar .nav-right .dropbtn:hover {
+  color: #fff;
+  opacity: 0.9;
+}
+
+/* ------------------------------------------------------
+   HOME PAGE DESIGN
+------------------------------------------------------- */
+
+.home-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 80px 60px;
+    gap: 60px;
+}
+
+.home-intro {
+    flex: 1;
+    text-align: center;
+    padding-top: 40px;
+}
+
+.home-logo {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #b4b4b4 0%, #d3d3d3 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.home-intro h2 {
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    color: #1f1f23;
+}
+
+.home-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #1f1f23;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: 0.25s;
+}
+
+.home-button:hover {
+    background: #3a3a40;
+}
+
+.home-preview {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.preview-box {
+    width: 240px;
+    height: 200px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    margin-left: auto;
+}
+
+.light { background: #d7dae0; }
+.medium { background: #a5a8ad; }
+.dark   { background: #303236; }
+
+/* -----------------------
+   Homepage preview cards
+   ----------------------- */
+.preview-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.preview-card{
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 6px 16px rgba(11,108,255,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: start;
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+
+.preview-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(11,108,255,0.06);
+}
+
+.preview-thumb{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.preview-card h3{
+  font-size: 1rem;
+  margin: 0;
+  color: #0f172a;
+}
+
+.preview-desc{
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0;
+  min-height: 42px;
+}
+
+/* CTA button style */
+.btn{
+  margin-top: 6px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  align-self: stretch;
+  text-align: center;
+}
+
+.btn:hover{
+  background: #0a4fc3;
+  transform: translateY(-2px);
+}
+
+/* insights */
+.insights{ margin-top: 18px; background: linear-gradient(180deg,#f7fbff,#fff); padding: 12px; border-radius: 8px; }
+.insights h3{ margin:0 0 8px 0; font-size:1rem; color:#123047; }
+.insights ul{ margin-left:18px; color:#334155; }
+
+/* ------------------------------------------------------
+   DASHBOARD PAGE LAYOUT
+------------------------------------------------------- */
+
+.dashboard-page {
+    padding: 50px 80px;
+}
+
+.dashboard-page h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #1f1f23;
+}
+
+/* ------------------------------------------------------
+   FILTER PANEL
+------------------------------------------------------- */
+
+.filters {
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.filters label {
+    font-weight: 600;
+    color: #222;
+    font-size: 0.95rem;
+}
+
+.filters select {
+    margin-left: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #f7f8fa;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filters select:hover {
+    border-color: #888;
+}
+
+.reset-btn {
+    background: #e63946;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.reset-btn:hover {
+    background: #c72d3a;
+}
+
+/* ------------------------------------------------------
+   CHART CARDS
+------------------------------------------------------- */
+
+.chart-card {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.chart-card h2 {
+    margin-bottom: 10px;
+}
+
+.chart-placeholder {
+  height: 320px;
+    border-radius: 14px;
+    border: 2px dashed #bbb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    background: #fafafa;
+    font-size: 1rem;
+}
+
+/* ------------------------------------------------------
+   FOOTER
+------------------------------------------------------- */
+
+footer {
+    background: #1f1f23;
+    padding: 30px;
+    margin-top: 50px;
+    text-align: center;
+    color: #c7c7c7;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    border-top: 3px solid #2e2f33;
+}
+
+/* Add or append these rules to styles.css for choropleth controls + tooltip + legend */
+
+/* controls area */
+#controls {
+  max-width: 1100px;
+  margin: 8px auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+}
+
+/* map container */
+#map {
+  max-width: 1100px;
+  margin: 8px auto;
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 6px 18px rgba(11,108,255,0.03);
+}
+/* =========================
+   Line plot styles
+   ========================= */
+/* Line plot specific styles */
+#lp-controls { margin-bottom:12px; }
+#lineplot { min-height:420px; max-width:1100px; margin:12px auto; background:#fff; border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(11,108,255,0.03); }
+.lp-tooltip { position:absolute; pointer-events:none; background: rgba(17,24,39,0.95); color:#fff; padding:8px 10px; border-radius:6px; font-size:13px; box-shadow:0 6px 18px rgba(2,6,23,0.25); display:none; z-index:4000; }
+.lp-panel { display:none; position:relative; margin-top:8px; background:#fff; border-radius:6px; padding:10px; border:1px solid #eee; box-shadow: 0 6px 18px rgba(2,6,23,0.03); max-width:320px; }
+/* theme flourish:apex - subtle light style */
+body.flourish-apex { background:#fafbfd; color:#122; }
+body.flourish-apex .chart-card { background: #fff; box-shadow: 0 10px 30px rgba(13,66,103,0.06); }
+/* legend */
+#lp-legend .lp-leg { user-select:none; padding:6px 8px; border-radius:8px; display:inline-flex; align-items:center; gap:8px; margin-right:6px; }
+#lp-legend .lp-leg:hover { background: rgba(0,0,0,0.02); }
+/* line label style */
+.lp-label { font-weight:600; background:transparent; }
+/* ensure svg lines visible */
+svg .lp-line { vector-effect: non-scaling-stroke; }
+/* Line plot tweaks: bold text + bolder lines + keep external legend */
+#lp-legend .lp-leg div { font-weight:700; color:#122; }
+#lp-legend .lp-leg { padding:6px 8px; border-radius:8px; }
+
+#lineplot svg .lp-line { stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* axis text bold */
+.x-axis text, .y-axis text, .x-axis .tick text, .y-axis .tick text { font-weight:700; fill:#122; }
+.x-axis path, .y-axis path, .x-axis line, .y-axis line { stroke: rgba(0,0,0,0.06); }
+
+/* tooltip and panel fonts bold for headings */
+.lp-tooltip strong, .lp-panel strong { font-weight:700; }
+
+/* keep reset button visible and styled */
+#lp-controls .reset-btn { margin-left:8px; }
+
+/* ensure legend swatch clarity */
+#lp-legend .lp-leg div:first-child { border:1px solid rgba(0,0,0,0.06); box-shadow: none; }
+
+/* endpoint label style (labels on line endpoints) */
+.lp-endlabel {
+  font-weight: 700;
+  font-size: 13px;
+  fill: #222;
+  pointer-events: none;
+  dominant-baseline: middle;
+  white-space: nowrap;
+}
+
+/* small right-side padding allowance so labels remain visible */
+#lineplot { overflow: visible; }
+
+/* keep axis & legend bold */
+.x-axis text, .y-axis text { font-weight:700; }
+#lp-legend .lp-leg div { font-weight:700; }
+
+/* responsive */
+@media (max-width:900px) {
+  #lineplot { padding:8px; }
+  #lp-legend .lp-leg div { font-size:12px; }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Mobile Phone Use Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="index.html" class="nav-logo">Home</a>
+    </div>
+
+    <div class="nav-right">
+        <div class="dropdown">
+            <button class="dropbtn">Dashboard ▼</button>
+            <div class="dropdown-content">
+                <a href="choropleth.html">Choropleth Map</a>
+                <a href="lineplot.html">Line Plot Chart</a>
+                <a href="barchart.html">Age Group Bar Chart</a>
+            </div>
+        </div>
+
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<!-- HOME CONTENT -->
+<section class="home-container">
+    <div class="home-intro">
+        <h2>Introduction Website</h2>
+        <p>
+            Welcome to our Mobile Phone Use Enforcement Dashboard. This project visualises enforcement trends across Australian jurisdictions using D3.js.
+        </p>
+
+        <a href="choropleth.html" class="home-button">Go to Dashboard</a>
+    </div>
+
+    <!-- Dashboard previews: quick access to the three chart pages -->
+    <div class="preview-grid" aria-label="Dashboard previews">
+        <article class="preview-card">
+            <div class="preview-thumb" aria-hidden="false">
+                <!-- use the choropleth SVG file you just saved -->
+                <img src="images/choropleth.png" alt="Choropleth map thumbnail showing colours by jurisdiction" style="width:100%;height:auto;display:block;border-radius:6px;">
+            </div>
+            <h3>Choropleth Map</h3>
+            <p class="preview-desc">Explore fines per capita across states & territories — interactive map with hover details and time slider.</p>
+            <a class="btn" href="choropleth.html">Open map</a>
+        </article>
+
+        <article class="preview-card">
+            <div class="preview-thumb" aria-hidden="true">
+                <svg width="160" height="90" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="160" height="90" rx="6" fill="#fff8ef"/>
+                    <path d="M12 70 C36 30, 64 40, 88 20 C112 0, 138 30, 148 50" stroke="#ffb86b" stroke-width="6" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Young vs Older — Jurisdiction Trends</h3>
+            <p class="preview-desc">Explore how fines compare between younger and older drivers across Australian states and territories. Bold, color-coded lines (blue = Older, pink = Young) highlight spikes and dips — hover for tooltips, click points for details, and use the legend to focus on the series you care about.</p>
+            <a class="btn" href="lineplot.html">Open trends</a>
+        </article>
+
+        <article class="preview-card">
+            <div class="preview-thumb" aria-hidden="true">
+                <svg width="160" height="90" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="160" height="90" rx="6" fill="#f0fff4"/>
+                    <rect x="18" y="48" width="18" height="28" rx="3" fill="#7bd389"/>
+                    <rect x="48" y="36" width="18" height="40" rx="3" fill="#4fd06b"/>
+                    <rect x="78" y="24" width="18" height="52" rx="3" fill="#2fb04b"/>
+                    <rect x="108" y="12" width="18" height="64" rx="3" fill="#0fa02b"/>
+                </svg>
+            </div>
+            <h3>Age Group Bar Chart</h3>
+            <p class="preview-desc">Compare fines and licence rates by age group — stacked/grouped bars with tooltips and sorting.</p>
+            <a class="btn" href="barchart.html">Open bars</a>
+        </article>
+    </div>
+
+    <!-- Quick insights -->
+    <div class="insights">
+        <h3>Quick insights</h3>
+        <ul>
+            <li>National fines per 10k licences rose in 2018–2019; compare jurisdictions to see local policies.</li>
+            <li>Detection methods (camera vs. patrol) show different seasonal patterns — see Detection Methods page for detail.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>COS30045 Data Visualisation Project</p>
+    <p>By Alisya, Rasyidah, Harith</p>
+    <p>© 2025 Data Visualisation Project. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
