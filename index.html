@@ -24,6 +24,8 @@
               <p>
                 Welcome to the interactive fines visualization for mobile phone use enforcement across Australian states. This interactive map allows you to explore how fines have evolved over time. Use the year slider to select a specific year and see how the fines were distributed across different states.
               </p>
+              <div id="tooltip" style="position: absolute; background-color: lightgray; padding: 5px; border: 1px solid black; display: none;"></div>
+
 
               <div class="d-flex align-items-center mb-3">
                 <label for="yearRange" class="me-3 mb-0 fw-semibold">Year</label>
@@ -49,6 +51,62 @@
             </div>
           </div>
         </div>
+        <div class="col-lg-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h6 class="mb-2">Interactive Charts</h6>
+              <p class="small text-muted">Compare jurisdictions or inspect a single year.</p>
+
+              <div id="chartsControls" class="mb-3">
+                <div class="mb-3">
+                  <strong>Theme</strong>
+                </div>
+                <div class="mb-2 d-flex align-items-center gap-2">
+                  <select id="themeSelect" class="form-select form-select-sm" style="width:160px;">
+                    <option value="default">Default (Blue)</option>
+                    <option value="sunset">Sunset</option>
+                    <option value="forest">Forest</option>
+                    <option value="custom">Custom...</option>
+                  </select>
+                  <div class="form-check form-switch ms-2">
+                    <input class="form-check-input" type="checkbox" id="darkToggle">
+                    <label class="form-check-label small text-muted" for="darkToggle">Dark mode</label>
+                  </div>
+                </div>
+                <div id="customThemeControls" class="d-none mb-2">
+                  <div class="d-flex gap-2 align-items-center">
+                    <label class="small mb-0">Map min</label>
+                    <input type="color" id="customMapZero" value="#e9f2fb">
+                    <label class="small mb-0">Map max</label>
+                    <input type="color" id="customMapMax" value="#2b6cb0">
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <strong>Jurisdictions</strong>
+                </div>
+                <div id="jurCheckboxes" class="mb-2 d-flex flex-wrap gap-2">
+                  <!-- checkboxes filled by scripts -->
+                </div>
+                <div class="mb-2">
+                  <strong>Bar/Pie Year</strong>
+                </div>
+                <div>
+                  <input type="range" id="chartYearRange" min="2008" max="2024" value="2024" class="form-range" />
+                  <div class="d-flex justify-content-between small text-muted"><span>2008</span><span id="chartYearDisplay">2024</span></div>
+                </div>
+                <div class="mt-2">
+                  <button id="showDataBtn" class="btn btn-sm btn-outline-secondary">Show data</button>
+                </div>
+              </div>
+
+              <div id="charts">
+                <div id="lineChart" style="height:200px; margin-bottom:10px;"></div>
+                <div id="barChart" style="height:160px; margin-bottom:10px;"></div>
+                <div id="pieChart" style="height:160px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
 
@@ -62,5 +120,24 @@
     <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
     <!-- Page script -->
     <script src="script.js"></script>
+    <script src="charts.js"></script>
+    <!-- Data modal -->
+    <div class="modal fade" id="dataModal" tabindex="-1" aria-labelledby="dataModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="dataModalLabel">Chart data</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Populated by charts.js -->
+            <div id="dataModalBody"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

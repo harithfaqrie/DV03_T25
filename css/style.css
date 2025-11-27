@@ -28,3 +28,33 @@
   z-index: 1000;
 }
 
+:root {
+  /* Color tokens (light theme defaults) */
+  --bg: #f8f9fa;
+  --text: #08263a;
+  --card: #ffffff;
+  --muted: #6c757d;
+  --map-zero: #e9f2fb; /* light map color */
+  --map-max: #2b6cb0;  /* primary map color */
+  --accent: #0d6efd;
+}
+
+.theme-dark {
+  --bg: #0b1220;
+  --text: #e6eef6;
+  --card: #0f1724;
+  --muted: #9aa6b2;
+  --map-zero: #071628;
+  --map-max: #6fb3ff;
+  --accent: #66b2ff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+#mapContainer {
+  background: linear-gradient(180deg, var(--card), #fbfdff);
+}
+
