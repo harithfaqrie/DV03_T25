@@ -3,79 +3,75 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Age Group Fines — Bar Chart</title>
+  <title>Age Group Fines — Bar Chart Dashboard</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-  <!-- NAVBAR -->
+
+<!-- NAVBAR -->
 <nav class="navbar">
-    <div class="nav-left">
-        <a href="index.html" class="nav-logo">Home</a>
-    </div>
+  <div class="nav-left">
+      <a href="index.html" class="nav-logo">Home</a>
+  </div>
 
-    <div class="nav-right">
-        <div class="dropdown">
-            <button class="dropbtn">Dashboard ▼</button>
-            <div class="dropdown-content">
-                <a href="choropleth.html">Choropleth Map</a>
-                <a href="lineplot.html">Line Plot Chart</a>
-                <a href="barchart.html">Age Group Bar Chart</a>
-            </div>
-        </div>
-
-        <a href="about.html">About</a>
-    </div>
+  <div class="nav-right">
+      <div class="dropdown">
+          <button class="dropbtn">Dashboard ▼</button>
+          <div class="dropdown-content">
+              <a href="choropleth.html">Choropleth Map</a>
+              <a href="lineplot.html">Line Plot Chart</a>
+              <a href="barchart.html">Age Group Bar Chart</a>
+          </div>
+      </div>
+      <a href="about.html">About</a>
+  </div>
 </nav>
 
-  <main class="dashboard-page">
-    <h1>Age Group Fines — Who receives the most fines?</h1>
+<main class="dashboard-page">
+  <h1>Age Group Fines — Who receives the most fines?</h1>
 
-    <div id="bcontrols" style="max-width:1100px; margin-bottom:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-      <!-- JS will populate selects where appropriate -->
-      <label>Jurisdiction:
-        <select id="bc-jur" aria-label="Jurisdiction">
-          <option value="All">All</option>
-        </select>
-      </label>
+  <!-- FILTER PANEL -->
+  <div class="filters">
+    <label>Jurisdiction:
+      <select id="bc-jur"></select>
+    </label>
 
-      <label>Year:
-        <select id="bc-year" aria-label="Year">
-          <option value="All">All</option>
-        </select>
-      </label>
+    <label>Year:
+      <select id="bc-year"></select>
+    </label>
 
-      <label>Aggregate:
-        <select id="bc-agg" aria-label="Aggregate">
-          <option value="count">Count (raw)</option>
-          <option value="percent">Percent of total</option>
-        </select>
-      </label>
+    <label>Aggregate:
+      <select id="bc-agg">
+        <option value="count">Count (raw)</option>
+        <option value="percent">Percent of total</option>
+      </select>
+    </label>
 
-      <button id="bc-reset" class="reset-btn">Reset</button>
-    </div>
+    <button id="bc-reset" class="reset-btn">Reset</button>
+  </div>
 
-      <div class="chart-card">
-      <h2>Which age group receives the most fines?</h2>
-      <div id="barchart" class="chart-placeholder" role="img" aria-label="Bar chart showing fines by age group">[ D3.js BAR CHART ]</div>
-      <div id="bc-legend" style="margin-top:8px;"></div>
-      <div id="bc-panel" class="bc-panel" aria-hidden="true"></div>
-      <noscript><div style="color:#a00; margin-top:8px;">JavaScript is required to render this chart.</div></noscript>
-    </div>
-    <!-- New chart: Highest fines by jurisdiction -->
-    <div class="chart-card" style="margin-top:8px;">
-      <h2>Which jurisdiction recorded the highest mobile phone use fines in 2024?</h2>
-      <div id="barchart-jur" class="chart-placeholder">[ D3.js BAR CHART - Jurisdictions ]</div>
-      <div id="bc-legend-jur" style="margin-top:8px;"></div>
-      <noscript><div style="color:#a00; margin-top:8px;">JavaScript is required to render this chart.</div></noscript>
-    </div>
-  </main>
+  <!-- AGE GROUP BAR CHART -->
+  <div class="chart-card">
+    <h2>Which age group receives the most fines?</h2>
+    <div id="barchart" class="chart-placeholder">[ D3.js AGE GROUP BAR CHART ]</div>
+    <div id="bc-legend" style="margin-top: 20px;"></div> 
+  </div>
 
-  <footer>
-    <p>© 2025 Data Visualisation Project.</p>
-  </footer>
+  <!-- JURISDICTION BAR CHART -->
+  <div class="chart-card">
+    <h2>Jurisdiction Highest Fines</h2>
+    <div id="jurisdictionbarchart" class="chart-placeholder">[ D3.js JURISDICTION BAR CHART ]</div>
+    <div id="jbc-legend" style="margin-top: 20px;"></div> 
+  </div>
+</main>
 
-  <script src="barchart.js"></script>
-  <script src="barchart_jurisdiction.js"></script>
+<footer>
+  <p>© 2025 Data Visualisation Project.</p>
+</footer>
+
+<script src="barchart.js"></script>
+<script src="jurisdictionbarchart.js"></script> 
+
 </body>
 </html>
