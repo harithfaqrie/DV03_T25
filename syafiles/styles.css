@@ -589,6 +589,38 @@ body.dark-theme .lp-stat-label{ color:#cbd5e1; }
 #lineplot{ min-height:520px; max-height:unset; padding:18px; background: linear-gradient(180deg,#eaf6ff,#ffffff); border-radius:10px; }
 #lineplot svg{ width:100%; height:520px; display:block; }
 
+/* Column chart styling (match lineplot card) */
+#columnchart { min-height:520px; max-width:1100px; margin:12px auto; background: linear-gradient(180deg,#eef6ff,#ffffff); border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(11,108,255,0.03); }
+#columnchart svg{ width:100%; height:520px; display:block; }
+
+/* Column chart controls, legend and summary */
+#col-controls{ max-width:1100px; margin: 8px auto 12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:8px 10px; background:#fff; border-radius:8px; border:1px solid rgba(2,6,23,0.04); box-shadow:0 6px 18px rgba(2,6,23,0.03); }
+#col-controls label{ font-weight:700; color:#0f172a; }
+#col-controls select, #col-controls input[type="checkbox"]{ padding:6px 8px; border-radius:6px; border:1px solid #e6eef6; background:#f8fafc; }
+
+#col-legend{ max-width:1100px; margin:10px auto 0; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center; padding:10px; }
+#col-legend .lg{ display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; transition: transform .12s ease, box-shadow .12s ease; }
+#col-legend .lg:hover{ transform:translateY(-3px); box-shadow:0 8px 20px rgba(11,108,255,0.04); }
+#col-legend .lg .swatch{ width:20px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,0.06); }
+
+#col-summary{ max-width:1100px; margin:8px auto; display:flex; justify-content:flex-start; gap:12px; align-items:center; }
+
+/* legend styled to visually belong to the chart area */
+/* legend below chart (external DOM legend) */
+#col-legend{ max-width:1100px; margin:10px auto 0; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center; padding-top:12px; border-top:1px solid rgba(2,6,23,0.04); background: transparent; }
+#col-legend .lg{ background:transparent; padding:6px 8px; display:inline-flex; align-items:center; gap:8px; }
+#col-legend .lg div:first-child{ width:18px; height:12px; border-radius:3px; }
+
+/* Rounded bar appearance, smooth transitions */
+.bar{ rx:3; ry:3; transition: opacity .18s ease, transform .28s ease; }
+
+/* Column chart dark theme scoped to #columnchart */
+#columnchart.dark-theme{ background: linear-gradient(180deg,#071026,#071026); color:#e6eef8; }
+#columnchart.dark-theme svg text, #columnchart.dark-theme .x-axis text, #columnchart.dark-theme .y-axis text { fill:#e6eef8; }
+#columnchart.dark-theme .lp-tooltip{ background:#0b1220; color:#e6eef8; }
+#columnchart.dark-theme #col-controls{ background:transparent; border-color: rgba(255,255,255,0.04); }
+
+
 /* Legend box inside side panel */
 #lp-legend{ margin-top:8px; padding:10px; border-radius:8px; background: linear-gradient(180deg,#fbfdff,#ffffff); border:1px solid rgba(2,6,23,0.03); box-shadow: 0 6px 18px rgba(11,108,255,0.02); }
 #lp-legend .lp-leg{ display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; background:transparent; margin-bottom:8px; cursor:pointer; }
