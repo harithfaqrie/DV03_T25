@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Young vs Older — Line Plot</title>
+  <title>Younger vs Older — Line Plot</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
@@ -29,17 +29,24 @@
 </nav>
 
   <main class="dashboard-page">
-    <h1>Comparison: Young vs Older fines (by jurisdiction)</h1>
+    <h1>Comparison: Younger vs Older fines (by jurisdiction)</h1>
 
-    <div id="lp-controls" class="filter-group" style="max-width:1100px;">
-      <button id="lp-reset" class="reset-btn">Reset</button>
-    </div>
+
 
     <div class="chart-card" style="max-width:1100px;">
-      <h2>Young vs Older </h2>
-      <div id="lineplot" class="chart-placeholder">[ D3.js LINE PLOT ]</div>
-      <div id="lp-legend" style="margin-top:8px;"></div>
-      <div id="lp-panel" class="lp-panel" aria-hidden="true"></div>
+      <h2>Do younger drivers (under 25) show higher fine rates compared to older drivers across all jurisdictions? </h2>
+        <div class="lp-layout" style="display:flex;gap:20px;align-items:flex-start;">
+          <div class="lp-main" style="flex:1;">
+            <div id="lp-summary" class="lp-summary" style="margin-bottom:12px;"></div>
+            <!-- controls box placed between total summary and chart -->
+            <div id="lp-controls" class="lp-controls-box" style="margin-bottom:14px;"></div>
+            <div id="lineplot" class="chart-placeholder">[ D3.js LINE PLOT ]</div>
+            <div id="lp-legend" style="margin-top:12px;"></div>
+            <div id="lp-panel" class="lp-panel" aria-hidden="true" style="margin-top:12px;"></div>
+            <!-- Notes & Context (collapsible) -->
+            <div id="lp-notes" class="lp-notes" style="margin-top:18px;"></div>
+          </div>
+        </div>
     </div>
   </main>
 

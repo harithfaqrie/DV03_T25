@@ -305,7 +305,10 @@ body {
 ------------------------------------------------------- */
 
 .dashboard-page {
-    padding: 50px 80px;
+  padding: 50px 24px;
+  /* center the main content and limit width so cards align centrally */
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .dashboard-page h1 {
@@ -372,11 +375,12 @@ body {
 ------------------------------------------------------- */
 
 .chart-card {
-    background: #ffffff;
-    padding: 25px 30px;
-    border-radius: 14px;
-    margin-bottom: 30px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 14px;
+  margin: 20px auto 30px; /* center horizontally */
+  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+  max-width: 1200px;
 }
 
 .chart-card h2 {
@@ -437,7 +441,8 @@ footer {
    ========================= */
 /* Line plot specific styles */
 #lp-controls { margin-bottom:12px; }
-#lineplot { min-height:420px; max-width:1100px; margin:12px auto; background:#fff; border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(11,108,255,0.03); }
+/* chart container: subtle blue-tinted background for the plotting card */
+#lineplot { min-height:420px; max-width:1100px; margin:12px auto; background: linear-gradient(180deg,#eef8ff,#ffffff); border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(11,108,255,0.03); }
 .lp-tooltip { position:absolute; pointer-events:none; background: rgba(17,24,39,0.95); color:#fff; padding:8px 10px; border-radius:6px; font-size:13px; box-shadow:0 6px 18px rgba(2,6,23,0.25); display:none; z-index:4000; }
 .lp-panel { display:none; position:relative; margin-top:8px; background:#fff; border-radius:6px; padding:10px; border:1px solid #eee; box-shadow: 0 6px 18px rgba(2,6,23,0.03); max-width:320px; }
 /* theme flourish:apex - subtle light style */
@@ -491,3 +496,128 @@ svg .lp-line { vector-effect: non-scaling-stroke; }
   #lineplot { padding:8px; }
   #lp-legend .lp-leg div { font-size:12px; }
 }
+
+/* -----------------------------
+   Lineplot control + theme UI
+   ----------------------------- */
+#lp-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid rgba(2,6,23,0.04);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.03);
+  max-width: 1100px;
+  margin: 0 auto 12px;
+}
+#lp-controls label { font-weight:700; margin-right:6px; color:#0f172a; font-size:13px; }
+#lp-controls select, #lp-controls input[type="search"], #lp-controls input[type="number"] {
+  padding:6px 8px; border-radius:6px; border:1px solid #e6eef6; background:#f8fafc; font-size:13px;
+}
+#lp-controls input[type="range"]{ width:120px; }
+#lp-controls input[type="checkbox"]{ transform:scale(1.05); margin-left:4px; margin-right:8px; }
+#lp-controls .reset-btn{ background:#1f77b4; color:#fff; padding:6px 10px; border-radius:6px; border:none; cursor:pointer; font-weight:700; }
+#lp-controls .reset-btn:hover{ background:#155a8a; }
+
+/* refined tooltip */
+.lp-tooltip{ transition: opacity 120ms ease, transform 120ms ease; padding:8px 10px; font-size:13px; border-radius:6px; box-shadow:0 8px 24px rgba(2,6,23,0.25); }
+body.dark-theme .lp-tooltip{ background:#0b1220; color:#e6eef8; }
+
+/* vertical hover line */
+.lp-vline{ stroke:#64748b; stroke-width:1.2; stroke-dasharray:3 3; pointer-events:none; opacity:0.9; }
+.lp-overlay{ cursor: crosshair; }
+
+/* dark theme adjustments for plot */
+/* chart-scoped dark theme (applies only when #lineplot has .dark-theme) */
+#lineplot.dark-theme { background: linear-gradient(180deg,#071026,#071026); color:#e6eef8; }
+#lineplot.dark-theme svg text, #lineplot.dark-theme .x-axis text, #lineplot.dark-theme .y-axis text { fill:#e6eef8; }
+#lineplot.dark-theme .lp-panel { background:#071025; color:#e6eef8; border:1px solid rgba(255,255,255,0.04); box-shadow:none; }
+#lineplot.dark-theme .lp-stat-card { background: #071025; border:1px solid rgba(255,255,255,0.02); }
+#lineplot.dark-theme .lp-total-number { color:#e6eef8; }
+
+/* legend polish */
+#lp-legend{ max-width:1100px; margin:6px auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+#lp-legend .lp-leg{ padding:6px 10px; border-radius:8px; transition: transform .14s ease, box-shadow .14s ease; }
+#lp-legend .lp-leg:hover{ transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11,108,255,0.04); }
+
+@media (max-width:700px){
+  #lp-controls{ justify-content:center; }
+  #lp-controls label{ display:none; }
+}
+
+/* Summary (total + stat cards) */
+.lp-summary-inner{ display:flex; align-items:center; gap:16px; }
+.lp-total { display:flex; flex-direction:column; align-items:flex-start; }
+.lp-total-number { font-size:32px; font-weight:800; color:#0b2440; }
+.lp-total-label { font-size:14px; color:#334155; }
+.lp-stats{ display:flex; gap:10px; }
+.lp-stat-card{ min-width:120px; }
+.lp-stat-num{ font-size:18px; font-weight:800; }
+.lp-stat-label{ color:#475569; font-size:12px; }
+
+/* Dark theme adjustments for summary */
+body.dark-theme .lp-total-number { color:#e6eef8; }
+body.dark-theme .lp-stat-card{ background:#0b1220; border:1px solid rgba(255,255,255,0.04); }
+body.dark-theme .lp-stat-label{ color:#cbd5e1; }
+
+/* layout for chart + side panel */
+.lp-layout { display:flex; gap:20px; align-items:flex-start; }
+.lp-main { flex: 1 1 auto; }
+.lp-side { width:320px; }
+.lp-side #lp-controls { margin-bottom:12px; }
+.lp-side .lp-panel { margin-top:10px; }
+
+@media (max-width:1000px){
+  .lp-layout { flex-direction:column; }
+  .lp-side { width:100%; }
+}
+
+/* Right side panel card (controls + legend + panel) */
+.lp-side{
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 8px 28px rgba(11,108,255,0.04);
+  border: 1px solid rgba(2,6,23,0.04);
+}
+.lp-side #lp-controls{ display:flex; flex-direction:column; gap:12px; }
+.lp-side .reset-btn{ align-self:flex-start; }
+
+#lineplot{ min-height:520px; max-height:unset; padding:18px; background: linear-gradient(180deg,#eaf6ff,#ffffff); border-radius:10px; }
+#lineplot svg{ width:100%; height:520px; display:block; }
+
+/* Legend box inside side panel */
+#lp-legend{ margin-top:8px; padding:10px; border-radius:8px; background: linear-gradient(180deg,#fbfdff,#ffffff); border:1px solid rgba(2,6,23,0.03); box-shadow: 0 6px 18px rgba(11,108,255,0.02); }
+#lp-legend .lp-leg{ display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; background:transparent; margin-bottom:8px; cursor:pointer; }
+#lp-legend .lp-leg div:first-child{ width:28px; height:16px; border-radius:4px; }
+
+/* Notes & Context card */
+.lp-notes { max-width:1100px; margin: 12px auto; background: #fff; border-radius:10px; padding:12px 16px; box-shadow: 0 6px 18px rgba(11,108,255,0.03); border:1px dashed rgba(2,6,23,0.06); }
+.lp-notes .notes-header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.lp-notes .notes-title { font-weight:800; font-size:1rem; }
+.lp-notes .notes-toggle { cursor:pointer; color:#0b2440; font-weight:700; }
+.lp-notes .notes-body { margin-top:10px; color:#334155; }
+.lp-notes .notes-body ul { margin-left:14px; }
+.lp-notes .notes-meta { margin-top:10px; font-size:12px; color:#64748b; }
+
+/* Collapsed state */
+.lp-notes.collapsed { padding-bottom:8px; }
+.lp-notes.collapsed .notes-body { display:none; }
+
+/* Removed chart-scoped darkening of the notes card to avoid a large dark bar appearing below the chart. */
+.lp-notes .notes-toggle { color:#0b2440; }
+
+/* make endpoints and axes more subtle with extra padding inside chart card */
+.chart-card{ padding:30px 36px; }
+.chart-card .x-axis{ transform-origin: center; }
+
+/* responsive tweaks for side panel box on small screens */
+@media (max-width:1000px){
+  .lp-side{ padding:12px; box-shadow:none; border:1px solid rgba(2,6,23,0.02); }
+  #lineplot svg{ height:420px; }
+  #lineplot{ min-height:420px; }
+}
+
