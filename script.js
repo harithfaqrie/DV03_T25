@@ -85,28 +85,59 @@ Promise.all([
 
   svg.call(zoom);
 
-  // Load GeoJSON for Australian states
-  d3.json('data/australia_states.geojson').then(geoData => {
+  // Load GeoJSON for Australian states with a remote fallback
+  const GEOJSON_LOCAL = 'data/australia_states.geojson';
+  const GEOJSON_REMOTE = 'https://raw.githubusercontent.com/rowanhogan/australian-states/master/states.geojson';
+
+  function getFeatureCode(f) {
+    // Preferred property orders: CODE (legacy), STATE_NAME -> abbreviation, STATE_CODE
+    const nameToAbbrev = {
+      'New South Wales': 'NSW',
+      'Victoria': 'VIC',
+      'Queensland': 'QLD',
+      'South Australia': 'SA',
+      'Western Australia': 'WA',
+      'Tasmania': 'TAS',
+      'Northern Territory': 'NT',
+      'Australian Capital Territory': 'ACT',
+      'ACT': 'ACT'
+    };
+
+    if (!f || !f.properties) return null;
+    const p = f.properties;
+    if (p.CODE) return p.CODE;
+    if (p.STATE_NAME && nameToAbbrev[p.STATE_NAME]) return nameToAbbrev[p.STATE_NAME];
+    if (p.state && nameToAbbrev[p.state]) return nameToAbbrev[p.state];
+    if (p.NAME && nameToAbbrev[p.NAME]) return nameToAbbrev[p.NAME];
+    // fallback: try STATE_CODE (numeric) -> map approximate by STATE_NAME if available
+    if (p.STATE_CODE && p.STATE_NAME && nameToAbbrev[p.STATE_NAME]) return nameToAbbrev[p.STATE_NAME];
+    return null;
+  }
+
+  function renderChoroplethFromGeo(geoData) {
     function renderChoropleth(year) {
-      const valueMap = finesByJurisdiction[year];
+      const valueMap = finesByJurisdiction[year] || {};
       const features = geoData.features.map(f => {
-        const code = f.properties.CODE;
-        const val = valueMap && valueMap[code] != null ? valueMap[code] : 0;
-        return { feature: f, code: code, value: val };
+        const code = getFeatureCode(f);
+        const val = (code && valueMap && valueMap[code] != null) ? valueMap[code] : 0;
+        return { feature: f, code: code || (f.id || f.properties && (f.properties.STATE_CODE || f.properties.CODE)), value: val };
       });
 
       const maxV = d3.max(features, d => d.value) || 1;
       const color = d3.scaleSequential(d3.interpolateBlues).domain([0, maxV]);
 
-      const proj = d3.geoMercator()
-        .center([133, -28]) // center the map over Australia
-        .scale(500) // adjust scale to fit your container size
-        .translate([mapWidth / 2, mapHeight / 2]); // center the projection in the SVG container
+      const proj = d3.geoMercator();
+      // Fit the projection tightly inside the SVG container with small padding
+      try {
+        proj.fitExtent([[8, 8], [mapWidth - 8, mapHeight - 8]], { type: 'FeatureCollection', features: features.map(d => d.feature) });
+      } catch (e) {
+        // fallback center/scale if fitExtent fails
+        proj.center([133, -25]).scale(450).translate([mapWidth / 2, mapHeight / 2]);
+      }
 
       const path = d3.geoPath().projection(proj);
 
       const paths = statesGroup.selectAll('path.state').data(features, d => d.code);
-
       paths.exit().remove();
 
       const enter = paths.enter().append('path').attr('class', 'state')
@@ -120,20 +151,18 @@ Promise.all([
         .attr('d', d => path(d.feature))
         .attr('fill', d => color(d.value));
 
-      // Add tags for jurisdiction names
+      // Labels
       const labelData = features.map(f => {
         const centroid = path.centroid(f.feature);
         return {
           code: f.code,
           value: f.value,
           centroid: centroid,
-          name: f.feature.properties.STATE_NAME || f.feature.properties.name // Name from GeoJSON
+          name: f.feature.properties && (f.feature.properties.STATE_NAME || f.feature.properties.name || f.feature.properties.NAME)
         };
       });
 
-      // Add or update labels for the jurisdictions
       const labels = statesGroup.selectAll('text.state-label').data(labelData, d => d.code);
-
       const enterLbl = labels.enter().append('text').attr('class', 'state-label')
         .attr('text-anchor', 'middle')
         .attr('font-size', 12)
@@ -183,7 +212,24 @@ Promise.all([
 
     // Initial display
     updateDisplay(2024); // Set the initial year to 2024
+  }
+
+  // Try local then remote GeoJSON
+  d3.json(GEOJSON_LOCAL).then(geoData => {
+    renderChoroplethFromGeo(geoData);
   }).catch(err => {
-    console.warn('Error loading GeoJSON:', err);
+    console.warn('Local GeoJSON failed, trying remote source:', err);
+    d3.json(GEOJSON_REMOTE).then(geoData => {
+      console.log('Loaded remote GeoJSON fallback, feature count:', geoData.features.length);
+      renderChoroplethFromGeo(geoData);
+    }).catch(err2 => {
+      console.warn('Remote GeoJSON also failed:', err2);
+      // Fallback to shapes (if available)
+      if (typeof renderChoroplethShapes === 'function') {
+        try { renderChoroplethShapes(2024, 'NSW'); } catch (e) { console.warn('Fallback shapes render failed:', e); }
+      } else {
+        console.warn('No fallback renderer available for the map.');
+      }
+    });
   });
 })();
