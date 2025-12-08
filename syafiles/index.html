@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home | Mobile Phone Use Dashboard</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="alisya-css/styles.css">
 </head>
 
 <body>
@@ -21,8 +21,8 @@
             <div class="dropdown-content">
                 <a href="choropleth.html">Choropleth Map</a>
                 <a href="lineplot.html">Line Plot Chart</a>
-                <a href="barchart.html">Age Group Bar Chart</a>
-                <a href="columnchart.html">Fines Changed Column Chart</a>
+                <a href="barchart.html">Bar Chart</a>
+                <a href="columnchart.html">Column Stacked Chart</a>
             </div>
         </div>
         <a href="about.html">About</a>
@@ -44,7 +44,6 @@
     <div class="preview-grid" aria-label="Dashboard previews">
         <article class="preview-card">
             <div class="preview-thumb" aria-hidden="false">
-                <!-- use the choropleth SVG file you just saved -->
                 <img src="images/choropleth.png" alt="Choropleth map thumbnail showing colours by jurisdiction" style="width:100%;height:auto;display:block;border-radius:6px;">
             </div>
             <h3>Jurisdictions and Year - Choropleth Map</h3>
@@ -59,8 +58,8 @@
                     <path d="M12 70 C36 30, 64 40, 88 20 C112 0, 138 30, 148 50" stroke="#ffb86b" stroke-width="6" fill="none" stroke-linecap="round"/>
                 </svg>
             </div>
-            <h3>Younger vs Older — Jurisdiction Trends</h3>
-            <p class="preview-desc">Do younger drivers (under 25) show higher fine rates compared to older drivers across all jurisdictions? Bold, color-coded lines (blue = Older, pink = Younger) highlight spikes and dips — hover for tooltips, click points for details, and use the legend to focus on the series you care about.</p>
+            <h3>Fines over time (2008–2024)</h3>
+            <p class="preview-desc">How have mobile phone use fines changed from 2008–2024, and how does this trend vary across different detection methods? Explore total fines per year across detection methods.</p>
             <a class="btn" href="lineplot.html">Open trends</a>
         </article>
 
@@ -92,20 +91,23 @@
                     <rect x="128" y="36" width="14" height="38" rx="2" fill="#1f77b4"/>
                 </svg>
             </div>
-            <h3>Fines over time (2008–2024)</h3>
-            <p class="preview-desc">How has the number of mobile phone use fines changed from 2008–2024? Explore total fines per year across detection methods.</p>
+            <h3>Younger vs Older — Jurisdiction Trends</h3>
+            <p class="preview-desc">Do younger drivers (under 25) show higher fine rates compared to older drivers across all jurisdictions? Bold, color-coded lines (blue = Older, pink = Younger) highlight spikes and dips — hover for tooltips, click points for details, and use the legend to focus on the series you care about.</p>
             <a class="btn" href="columnchart.html">Open column chart</a>
         </article>
     </div>
 
     <!-- Quick insights -->
-    <div class="insights">
-        <h3>Quick insights</h3>
-        <ul>
-            <li>National fines per 10k licences rose in 2018–2019; compare jurisdictions to see local policies.</li>
-            <li>Detection methods (camera vs. patrol) show different seasonal patterns — see Detection Methods page for detail.</li>
-        </ul>
-    </div>
+<div class="insights">
+    <h3>Quick insights</h3>
+    <ul>
+        <li>Mobile phone use fines have increased significantly since 2018, especially after new camera technologies were deployed in several jurisdictions.</li>
+        <li>Younger drivers (under 25) consistently receive higher fine rates compared to older drivers across most states and territories.</li>
+        <li>NSW records the highest fines nationally, largely due to early adoption of mobile phone detection cameras.</li>
+        <li>Detection methods show different patterns — police-issued fines are more stable, while camera-based fines rise sharply over time.</li>
+        <li>Total fines collected vary widely by year and jurisdiction, influenced by enforcement campaigns and legislative changes.</li>
+    </ul>
+</div>
 </section>
 
 <!-- FOOTER -->

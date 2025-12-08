@@ -7,9 +7,12 @@
       "default",
       {
         "ignore": [
-          "user-select"
+          "user-select",
+          "rx",
+          "ry"
         ]
       }
-    ]
+    ],
+    "no-inline-styles": "off"
   }
 }

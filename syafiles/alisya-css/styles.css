@@ -279,19 +279,20 @@ body {
 /* CTA button style */
 .btn{
   margin-top: 6px;
-  background: var(--accent);
+  background: #1e40af; /* visible deep blue button */
   color: #fff;
   text-decoration: none;
-  padding: 8px 12px;
+  padding: 10px 14px;
   border-radius: 8px;
   font-weight: 700;
   font-size: 0.95rem;
   align-self: stretch;
   text-align: center;
+  transition: 0.2s ease;
 }
 
 .btn:hover{
-  background: #0a4fc3;
+  background: #0a4fc3; /* lighter hover blue */
   transform: translateY(-2px);
 }
 
@@ -356,18 +357,19 @@ body {
 }
 
 .reset-btn {
-    background: #e63946;
-    color: white;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.25s;
+  background: #1f77b4; /* site blue */
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.18s ease, transform 0.12s ease;
 }
 
 .reset-btn:hover {
-    background: #c72d3a;
+  background: #155a8a; /* slightly darker blue */
+  transform: translateY(-2px);
 }
 
 /* ------------------------------------------------------
@@ -436,67 +438,6 @@ footer {
   padding: 8px;
   box-shadow: 0 6px 18px rgba(11,108,255,0.03);
 }
-/* =========================
-   Line plot styles
-   ========================= */
-/* Line plot specific styles */
-#lp-controls { margin-bottom:12px; }
-/* chart container: subtle blue-tinted background for the plotting card */
-#lineplot { min-height:420px; max-width:1100px; margin:12px auto; background: linear-gradient(180deg,#eef8ff,#ffffff); border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(11,108,255,0.03); }
-.lp-tooltip { position:absolute; pointer-events:none; background: rgba(17,24,39,0.95); color:#fff; padding:8px 10px; border-radius:6px; font-size:13px; box-shadow:0 6px 18px rgba(2,6,23,0.25); display:none; z-index:4000; }
-.lp-panel { display:none; position:relative; margin-top:8px; background:#fff; border-radius:6px; padding:10px; border:1px solid #eee; box-shadow: 0 6px 18px rgba(2,6,23,0.03); max-width:320px; }
-/* theme flourish:apex - subtle light style */
-body.flourish-apex { background:#fafbfd; color:#122; }
-body.flourish-apex .chart-card { background: #fff; box-shadow: 0 10px 30px rgba(13,66,103,0.06); }
-/* legend */
-#lp-legend .lp-leg { user-select:none; padding:6px 8px; border-radius:8px; display:inline-flex; align-items:center; gap:8px; margin-right:6px; }
-#lp-legend .lp-leg:hover { background: rgba(0,0,0,0.02); }
-/* line label style */
-.lp-label { font-weight:600; background:transparent; }
-/* ensure svg lines visible */
-svg .lp-line { vector-effect: non-scaling-stroke; }
-/* Line plot tweaks: bold text + bolder lines + keep external legend */
-#lp-legend .lp-leg div { font-weight:700; color:#122; }
-#lp-legend .lp-leg { padding:6px 8px; border-radius:8px; }
-
-#lineplot svg .lp-line { stroke-linecap: round; vector-effect: non-scaling-stroke; }
-
-/* axis text bold */
-.x-axis text, .y-axis text, .x-axis .tick text, .y-axis .tick text { font-weight:700; fill:#122; }
-.x-axis path, .y-axis path, .x-axis line, .y-axis line { stroke: rgba(0,0,0,0.06); }
-
-/* tooltip and panel fonts bold for headings */
-.lp-tooltip strong, .lp-panel strong { font-weight:700; }
-
-/* keep reset button visible and styled */
-#lp-controls .reset-btn { margin-left:8px; }
-
-/* ensure legend swatch clarity */
-#lp-legend .lp-leg div:first-child { border:1px solid rgba(0,0,0,0.06); box-shadow: none; }
-
-/* endpoint label style (labels on line endpoints) */
-.lp-endlabel {
-  font-weight: 700;
-  font-size: 13px;
-  fill: #222;
-  pointer-events: none;
-  dominant-baseline: middle;
-  white-space: nowrap;
-}
-
-/* small right-side padding allowance so labels remain visible */
-#lineplot { overflow: visible; }
-
-/* keep axis & legend bold */
-.x-axis text, .y-axis text { font-weight:700; }
-#lp-legend .lp-leg div { font-weight:700; }
-
-/* responsive */
-@media (max-width:900px) {
-  #lineplot { padding:8px; }
-  #lp-legend .lp-leg div { font-size:12px; }
-}
-
 /* -----------------------------
    Lineplot control + theme UI
    ----------------------------- */
@@ -653,3 +594,416 @@ body.dark-theme .lp-stat-label{ color:#cbd5e1; }
   #lineplot{ min-height:420px; }
 }
 
+/* ensure y-axis text is visible and readable */
+.y-axis text {
+  fill: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+.y-axis path, .y-axis line {
+  stroke: #334155 !important;
+  stroke-width: 1.2;
+}
+/* y-axis label */
+.axis-label.y-label {
+  fill: #0f172a;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* =========================
+   About Page Styles
+   ========================= */
+.about-page { max-width: 1100px; margin: 0 auto; }
+
+/* Hero section */
+.about-hero { padding: 40px 20px; background: linear-gradient(135deg, rgba(31,119,180,0.05), rgba(44,162,95,0.05)); border-radius: 12px; }
+.about-hero-icon svg { display: block; margin: 0 auto; }
+
+/* Section title */
+.section-title { font-weight: 800; color: #0f172a; position: relative; padding-bottom: 8px; }
+.section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: linear-gradient(90deg, #1f77b4, #2ca25f); border-radius: 2px; }
+
+/* Cards */
+.about-card { background: #f2f0ff; border-radius: 10px; padding: 24px; box-shadow: 0 6px 18px rgba(11,108,255,0.04); border-left: 4px solid #1f77b4; }
+.about-card h3, .about-card h4 { font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+.about-card p { color: #334155; line-height: 1.6; }
+.about-card ul { margin-left: 18px; color: #334155; }
+
+/* Card icon */
+.about-card-icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+/* Data card */
+.about-data-card { display: flex; gap: 18px; align-items: flex-start; }
+.about-data-icon { font-size: 3rem; flex-shrink: 0; }
+
+/* Timeline */
+.about-timeline { position: relative; padding-left: 50px; }
+.about-timeline::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, #1f77b4, #2ca25f); }
+.timeline-item { position: relative; margin-bottom: 28px; }
+.timeline-marker { position: absolute; left: -40px; width: 32px; height: 32px; border-radius: 50%; background: #1f77b4; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; box-shadow: 0 4px 12px rgba(31,119,180,0.2); }
+.timeline-content { background: #c3d4f9; padding: 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(11,108,255,0.04); }
+.timeline-content h5 { font-weight: 700; margin-bottom: 6px; color: #0f172a; }
+.timeline-content p { color: #334155; margin: 0; }
+
+/* Team cards */
+.team-card { text-align: center; }
+.team-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #1f77b4, #2ca25f); color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; box-shadow: 0 8px 20px rgba(31,119,180,0.12); }
+
+/* Accordion overrides */
+.accordion-button { font-weight: 700; color: #0f172a; }
+.accordion-button:not(.collapsed) { background-color: rgba(31,119,180,0.08); color: #1f77b4; }
+.accordion-body { color: #334155; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .about-hero { padding: 30px 15px; }
+  .about-timeline { padding-left: 40px; }
+  .timeline-marker { left: -34px; width: 28px; height: 28px; font-size: 12px; }
+  .about-card { padding: 18px; }
+}
+/* ================================
+   LINE PLOT PAGE STYLING
+   ================================ */
+
+/* Summary panel */
+#lp-panel .summary-block,
+#lp-panel > div {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  padding: 8px 4px;
+  font-family: Arial, sans-serif;
+}
+
+#lp-panel div {
+  text-align: left;
+}
+
+#lp-panel div:first-child div:first-child {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Controls box */
+#lp-controls {
+  background: #ffffff;
+  border: 1px solid rgba(2, 6, 23, 0.05);
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+#lp-controls label {
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+/* Dropdown */
+#method-select {
+  padding: 6px 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+#method-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 4px rgba(37, 99, 235, 0.4);
+}
+
+/* Dark theme overrides */
+.dark-theme #lp-controls {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.dark-theme #method-select {
+  background: #334155;
+  color: white;
+  border-color: #475569;
+}
+
+/* Tooltip */
+.lp-tooltip {
+  position: absolute;
+  padding: 8px 10px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.15);
+  pointer-events: none;
+  font-size: 13px;
+  color: #111;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.dark-theme .lp-tooltip {
+  background: rgba(0,0,0,0.85);
+  color: white;
+  border: none;
+}
+
+/* Chart source text */
+.lp-source {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Chart Card container */
+.chart-card {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.lp-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.lp-main {
+  flex: 1;
+}
+/* ------------------------------------------------------
+   SUMMARY PANEL 
+-------------------------------------------------------*/
+
+#lp-panel.lp-summary {
+    max-width: 1100px;
+    margin: 10px auto 22px auto;   /* center + spacing */
+    display: flex;
+    justify-content: center;       /* center all items */
+    align-items: flex-end;
+    gap: 60px;                     
+    text-align: center;
+}
+
+/* Each summary item */
+.lp-summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Big main total (left) */
+.lp-summary-item .lp-total-number {
+    font-size: 48px;
+    font-weight: 800;
+    color: #0b2440;
+    line-height: 1;
+}
+
+.lp-summary-item .lp-total-label {
+    font-size: 16px;
+    margin-top: 4px;
+    color: #475569;
+}
+
+/* Selected method number (middle) */
+.lp-summary-item .lp-selected-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1f77b4; /* Blue like example */
+    line-height: 1;
+}
+
+.lp-summary-item .lp-selected-label {
+    margin-top: 4px;
+    font-size: 15px;
+    color: #475569;
+}
+
+/* Top method number (right) */
+.lp-summary-item .lp-top-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: #0d47a1;
+    line-height: 1;
+}
+
+.lp-summary-item .lp-top-label {
+    margin-top: 4px;
+    font-size: 15px;
+    color: #475569;
+}
+
+/* ------------------------------------------------------
+   CONTROLS — match layout under summary
+-------------------------------------------------------*/
+
+#lp-controls {
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 20px;
+
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 8px 24px rgba(11,108,255,0.05);
+}
+
+#lp-controls label {
+    font-weight: 700;
+    font-size: 16px;
+    color: #0f172a;
+}
+
+#lp-controls select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #d0d7e2;
+    background: #f8fafc;
+    font-size: 15px;
+}
+
+/* Reset button style to match example */
+#lp-controls .reset-btn {
+    font-size: 16px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    background: #1f77b4;
+    color: #fff;
+}
+
+#lp-controls .reset-btn:hover {
+    background: #155a8a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    #lp-panel.lp-summary {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #lp-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+/* --------------------------------------------
+   DARK THEME TOGGLE BELOW CHART
+---------------------------------------------*/
+.lp-dark-toggle-wrap {
+    max-width: 1100px;
+    margin: 10px auto 0 auto;
+    display: flex;
+    justify-content: flex-end; /* right-align */
+    padding-right: 4px;
+}
+
+.lp-dark-label {
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lp-dark-label input {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Dark theme styling */
+body.dark-theme #lineplot {
+    background: linear-gradient(180deg, #071026, #071026);
+    color: #e6eef8;
+}
+
+body.dark-theme .x-axis text,
+body.dark-theme .y-axis text {
+    fill: #e6eef8 !important;
+}
+
+body.dark-theme .lp-tooltip {
+    background: #0b1220 !important;
+    color: #e6eef8 !important;
+}
+
+body.dark-theme .lp-panel {
+    background: #071025;
+    color: #e6eef8;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+/* =========================
+   Notes & Context (Line Plot)
+   ========================= */
+.lp-notes {
+    max-width: 1100px;
+    margin: 18px auto 0;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    box-shadow: 0 6px 18px rgba(11,108,255,0.03);
+    border: 1px dashed rgba(2,6,23,0.08);
+}
+
+.lp-notes .notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.lp-notes .notes-title {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #0f172a;
+}
+
+.lp-notes .notes-body {
+    color: #334155;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 10px;
+}
+
+.lp-notes .notes-body p {
+    margin-bottom: 10px;
+}
+
+.lp-notes .notes-body strong {
+    font-weight: 700;
+    color: #0b2440;
+}
+
+.lp-notes .notes-meta {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* COLLAPSIBLE SUPPORT */
+.lp-notes.collapsed .notes-body {
+    display: none;
+}
+.lp-notes.collapsed .notes-meta {
+    display: none;
+}
+.notes-box {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.notes-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
