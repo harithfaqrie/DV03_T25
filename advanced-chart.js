@@ -6,6 +6,7 @@
   const advLinePlot = document.getElementById('advLinePlot');
 
   let advData = null; // Will store parsed data from total_fines_by_jurisdiction_year.csv
+  let hiddenSeries = new Set(); // Track which series are hidden
 
   // Helper function to find relevant columns in the data
   function findKeyFor(row, jur, tokenList) {
@@ -55,40 +56,23 @@
     // Build filtered data: show all jurisdictions for the selected detection method
     const filteredSeries = [];
 
-    if (selectedMethod) {
-      // Single method across all jurisdictions and years
-      JURS.forEach(jur => {
-        const series = [];
-        for (let y = 2008; y <= 2024; y++) {
-          if (advData[y] && advData[y][selectedMethod] && advData[y][selectedMethod][jur] != null) {
-            series.push({ year: y, value: advData[y][selectedMethod][jur] });
-          }
+    // Single method across all jurisdictions and years
+    const method = selectedMethod || 'Police issued'; // Default to first method if none selected
+    
+    JURS.forEach(jur => {
+      const series = [];
+      for (let y = 2008; y <= 2024; y++) {
+        if (advData[y] && advData[y][method] && advData[y][method][jur] != null) {
+          series.push({ year: y, value: advData[y][method][jur] });
         }
-        if (series.length > 0) {
-          filteredSeries.push({ label: jur, values: series });
-        }
-      });
-    } else {
-      // If no method selected, show all methods as aggregates across all years
-      METHODS.forEach(method => {
-        const series = [];
-        for (let y = 2008; y <= 2024; y++) {
-          if (advData[y] && advData[y][method]) {
-            let total = 0;
-            JURS.forEach(jur => {
-              if (advData[y][method][jur]) total += advData[y][method][jur];
-            });
-            if (total > 0) series.push({ year: y, value: total });
-          }
-        }
-        if (series.length > 0) {
-          filteredSeries.push({ label: method, values: series });
-        }
-      });
-    }
+      }
+      if (series.length > 0) {
+        filteredSeries.push({ label: jur, values: series });
+      }
+    });
 
     if (filteredSeries.length === 0) {
-      advLinePlot.innerHTML = '<p class="text-muted text-center mt-5">No data available for selected filters.</p>';
+      advLinePlot.innerHTML = '<p class="text-muted text-center mt-5">No data available for selected detection method.</p>';
       return;
     }
 
@@ -149,54 +133,155 @@
 
     // Draw lines and points
     series.forEach(s => {
+      const isHidden = hiddenSeries.has(s.label);
+      const lineOpacity = isHidden ? 0.1 : 1;
+      const pointOpacity = isHidden ? 0.1 : 1;
+      
       // Line
-      g.append('path')
+      const path = g.append('path')
+        .attr('class', `line-${s.label.replace(/\s/g, '-')}`)
         .attr('d', line(s.values))
         .attr('fill', 'none')
         .attr('stroke', color(s.label))
         .attr('stroke-width', 2.5)
         .attr('stroke-linecap', 'round')
-        .attr('stroke-linejoin', 'round');
+        .attr('stroke-linejoin', 'round')
+        .attr('opacity', lineOpacity);
 
       // Points
       g.selectAll(`.point-${s.label.replace(/\s/g, '-')}`)
         .data(s.values)
         .enter()
         .append('circle')
+        .attr('class', `point-${s.label.replace(/\s/g, '-')}`)
         .attr('cx', d => x(d.year))
         .attr('cy', d => y(d.value))
         .attr('r', 4)
         .attr('fill', color(s.label))
         .attr('stroke', '#fff')
         .attr('stroke-width', 1.5)
+        .attr('opacity', pointOpacity)
         .style('cursor', 'pointer')
         .on('mouseover', function(event, d) {
-          showAdvTooltip(event, `${s.label}<br/>Year: ${d.year}<br/>Value: $${d.value.toLocaleString()}`);
+          showAdvTooltip(event, `${s.label}<br/>Year: ${d.year}<br/>Value: ${d.value.toLocaleString()}`);
           d3.select(this).attr('r', 6);
         })
         .on('mouseout', function() {
           hideAdvTooltip();
           d3.select(this).attr('r', 4);
+        })
+        .on('click', function(event, d) {
+          // Show detailed info on click
+          alert(`${s.label} - ${d.year}\nFines: ${d.value.toLocaleString()}`);
         });
     });
 
-    // Legend at bottom (horizontal layout like the screenshot)
-    const legendY = height - 25;
-    const legendItemWidth = Math.floor(width / series.length);
+    // Add crosshair on hover
+    const crosshairLine = g.append('line')
+      .attr('class', 'crosshair')
+      .attr('y1', 0)
+      .attr('y2', h)
+      .attr('stroke', '#999')
+      .attr('stroke-width', 1)
+      .attr('stroke-dasharray', '5,5')
+      .style('opacity', 0)
+      .style('pointer-events', 'none');
+
+    // Add invisible overlay for crosshair interaction
+    svg.append('rect')
+      .attr('width', w)
+      .attr('height', h)
+      .attr('transform', `translate(${margin.left},${margin.top})`)
+      .attr('fill', 'none')
+      .attr('pointer-events', 'all')
+      .on('mousemove', function(event) {
+        const [mouseX] = d3.pointer(event, this);
+        crosshairLine
+          .attr('x1', mouseX)
+          .attr('x2', mouseX)
+          .style('opacity', 1);
+      })
+      .on('mouseout', function() {
+        crosshairLine.style('opacity', 0);
+      });
+
+    // Vertical legend at top-right with click interaction
+    const legendGroup = svg.append('g')
+      .attr('class', 'legend')
+      .attr('transform', `translate(${width - margin.right - 120},${margin.top})`);
+
     series.forEach((s, i) => {
-      const xPos = i * legendItemWidth + margin.left;
-      svg.append('circle')
-        .attr('cx', xPos + 5)
-        .attr('cy', legendY)
-        .attr('r', 4)
-        .attr('fill', color(s.label));
-      svg.append('text')
-        .attr('x', xPos + 15)
-        .attr('y', legendY + 4)
-        .attr('font-size', '12px')
+      const legendItem = legendGroup.append('g')
+        .attr('class', 'legend-item')
+        .attr('transform', `translate(0, ${i * 22})`)
+        .style('cursor', 'pointer')
+        .on('click', function() {
+          // Toggle visibility
+          if (hiddenSeries.has(s.label)) {
+            hiddenSeries.delete(s.label);
+          } else {
+            hiddenSeries.add(s.label);
+          }
+          renderAdvChart();
+        })
+        .on('mouseover', function() {
+          d3.select(this).select('text').attr('font-weight', 'bold');
+          // Highlight corresponding line
+          g.selectAll(`.line-${s.label.replace(/\s/g, '-')}`)
+            .attr('stroke-width', 4);
+        })
+        .on('mouseout', function() {
+          d3.select(this).select('text').attr('font-weight', 'normal');
+          // Reset line width
+          g.selectAll(`.line-${s.label.replace(/\s/g, '-')}`)
+            .attr('stroke-width', 2.5);
+        });
+
+      const isHidden = hiddenSeries.has(s.label);
+      
+      legendItem.append('circle')
+        .attr('cx', 0)
+        .attr('cy', 0)
+        .attr('r', 6)
+        .attr('fill', isHidden ? '#ddd' : color(s.label))
+        .attr('stroke', isHidden ? '#999' : 'none')
+        .attr('stroke-width', 1);
+        
+      legendItem.append('text')
+        .attr('x', 16)
+        .attr('y', 4)
+        .attr('font-size', '13px')
         .attr('fill', getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#08263a')
+        .style('text-decoration', isHidden ? 'line-through' : 'none')
+        .style('opacity', isHidden ? 0.5 : 1)
         .text(s.label);
     });
+    
+    // Add "Reset All" button below legend
+    const resetBtn = legendGroup.append('g')
+      .attr('transform', `translate(0, ${series.length * 22 + 10})`)
+      .style('cursor', 'pointer')
+      .on('click', function() {
+        hiddenSeries.clear();
+        renderAdvChart();
+      });
+      
+    resetBtn.append('rect')
+      .attr('x', -5)
+      .attr('y', -12)
+      .attr('width', 80)
+      .attr('height', 20)
+      .attr('rx', 3)
+      .attr('fill', '#f0f0f0')
+      .attr('stroke', '#ccc')
+      .attr('stroke-width', 1);
+      
+    resetBtn.append('text')
+      .attr('x', 0)
+      .attr('y', 2)
+      .attr('font-size', '11px')
+      .attr('fill', '#333')
+      .text('Reset All');
   }
 
   // Small floating tooltip

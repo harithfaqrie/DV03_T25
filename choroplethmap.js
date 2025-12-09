@@ -51,9 +51,20 @@ Promise.all([
   totalFinesByYear = totals;
   finesByJurisdictionDetailed = byJurDetailed;
 
+  // Expose data globally for other scripts
+  window.finesByJurisdiction = byJur;
+  window.totalFinesByYear = totals;
+  window.finesByJurisdictionDetailed = byJurDetailed;
+
   // Trigger UI update
   const yearRangeEl = document.getElementById('yearRange');
   yearRangeEl.dispatchEvent(new Event('input'));
+  
+  // Update key statistics if available
+  if (window.updateKeyStats) {
+    const currentYear = yearRangeEl ? parseInt(yearRangeEl.value) : 2024;
+    window.updateKeyStats(currentYear);
+  }
 }).catch(err => {
   console.warn('Error loading CSV data:', err);
 });
@@ -276,6 +287,11 @@ Promise.all([
       const year = Number(yearRange.value);
       if (yearDisplay) yearDisplay.textContent = String(year);
       updateDisplay(year); // Trigger update for the selected year
+      
+      // Update key statistics if the function is available
+      if (window.updateKeyStats) {
+        window.updateKeyStats(year);
+      }
     });
 
     // Update the map and fines data for the selected year
@@ -396,7 +412,7 @@ Promise.all([
       merged.on('mouseover', function(event, d) {
         d3.select(this).raise().attr('stroke-width', 1.6);
         tooltip.style('opacity', 1)
-          .html(`<strong>${d.name || d.code}</strong><br/>Year: ${currentYear}<br/>Total fines: $${(d.value != null) ? d.value.toLocaleString() : 'N/A'}`)
+          .html(`<strong>${d.name || d.code}</strong><br/>Year: ${currentYear}<br/>Total fines: ${(d.value != null) ? d.value.toLocaleString() : 'N/A'}`)
           .style('left', (event.pageX + 10) + 'px')
           .style('top', (event.pageY + 10) + 'px');
       }).on('mousemove', function(event, d) {
@@ -479,6 +495,11 @@ Promise.all([
       const year = Number(yearRange.value);
       if (yearDisplay) yearDisplay.textContent = String(year);
       updateDisplay(year); // Trigger update for the selected year
+      
+      // Update key statistics if the function is available
+      if (window.updateKeyStats) {
+        window.updateKeyStats(year);
+      }
     });
 
     // Update the map and fines data for the selected year

@@ -49,6 +49,44 @@
   --accent: #66b2ff;
 }
 
+/* Apply theme colors to body and cards */
+body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.card {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+}
+
+.text-muted {
+  color: var(--muted) !important;
+}
+
+/* Dark mode specific adjustments */
+.theme-dark .navbar {
+  background-color: var(--card) !important;
+}
+
+.theme-dark .form-control,
+.theme-dark .form-select {
+  background-color: #1a2332;
+  color: var(--text);
+  border-color: #2d3748;
+}
+
+.theme-dark .alert {
+  background-color: #1a2332;
+  border-color: #2d3748;
+  color: var(--text);
+}
+
+/* Smooth transitions for theme changes */
+body, .card, .form-control, .form-select {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 body {
   background: var(--bg);
   color: var(--text);

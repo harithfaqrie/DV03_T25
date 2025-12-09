@@ -73,55 +73,68 @@
         <div class="col-lg-4">
           <div class="card shadow-sm">
             <div class="card-body">
-              <h6 class="mb-2">Interactive Charts</h6>
-              <p class="small text-muted">Compare jurisdictions or inspect a single year.</p>
-
-              <div id="chartsControls" class="mb-3">
-                <div class="mb-3">
-                  <strong>Theme</strong>
-                </div>
-                <div class="mb-2 d-flex align-items-center gap-2">
-                  <select id="themeSelect" class="form-select form-select-sm" style="width:160px;">
-                    <option value="default">Default (Blue)</option>
-                    <option value="sunset">Sunset</option>
-                    <option value="forest">Forest</option>
-                    <option value="custom">Custom...</option>
-                  </select>
-                  <div class="form-check form-switch ms-2">
-                    <input class="form-check-input" type="checkbox" id="darkToggle">
-                    <label class="form-check-label small text-muted" for="darkToggle">Dark mode</label>
-                  </div>
-                </div>
-                <div id="customThemeControls" class="d-none mb-2">
-                  <div class="d-flex gap-2 align-items-center">
-                    <label class="small mb-0">Map min</label>
-                    <input type="color" id="customMapZero" value="#e9f2fb">
-                    <label class="small mb-0">Map max</label>
-                    <input type="color" id="customMapMax" value="#2b6cb0">
-                  </div>
-                </div>
-                <div class="mb-2">
-                  <strong>Jurisdictions</strong>
-                </div>
-                <div id="jurCheckboxes" class="mb-2 d-flex flex-wrap gap-2">
-                  <!-- checkboxes filled by scripts -->
-                </div>
-                <div class="mb-2">
-                  <strong>Bar/Pie Year</strong>
-                </div>
-                <div>
-                  <input type="range" id="chartYearRange" min="2008" max="2024" value="2024" class="form-range" />
-                  <div class="d-flex justify-content-between small text-muted"><span>2008</span><span id="chartYearDisplay">2024</span></div>
-                </div>
-                <div class="mt-2">
-                  <button id="showDataBtn" class="btn btn-sm btn-outline-secondary">Show data</button>
+              <h6 class="mb-3">Visual Theme</h6>
+              <div class="mb-3">
+                <label for="themeSelect" class="form-label small mb-1">Color Scheme</label>
+                <select id="themeSelect" class="form-select form-select-sm">
+                  <option value="default">Default</option>
+                  <option value="sunset">Sunset</option>
+                  <option value="forest">Forest</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small mb-1">Dark Mode</label>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="darkToggle">
+                  <label class="form-check-label" for="darkToggle">Enable</label>
                 </div>
               </div>
+              <div id="customThemeControls" class="mb-3" style="display:none;">
+                <label class="form-label small mb-1">Custom Colors</label>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <label for="customBg" class="form-label">Background</label>
+                    <input type="color" id="customBg" class="form-control form-control-sm" value="#f8f9fa">
+                  </div>
+                  <div class="col-6">
+                    <label for="customAccent" class="form-label">Accent</label>
+                    <input type="color" id="customAccent" class="form-control form-control-sm" value="#007bff">
+                  </div>
+                  <div class="col-6">
+                    <label for="customMapZero" class="form-label">Map Low</label>
+                    <input type="color" id="customMapZero" class="form-control form-control-sm" value="#e0e7ff">
+                  </div>
+                  <div class="col-6">
+                    <label for="customMapMax" class="form-label">Map High</label>
+                    <input type="color" id="customMapMax" class="form-control form-control-sm" value="#08263a">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-              <div id="charts">
-                <div id="lineChart" style="height:200px; margin-bottom:10px;"></div>
-                <div id="barChart" style="height:160px; margin-bottom:10px;"></div>
-                <div id="pieChart" style="height:160px;"></div>
+          <!-- Key Statistics Card -->
+          <div class="card shadow-sm mt-3">
+            <div class="card-body">
+              <h6 class="mb-3">Key Statistics</h6>
+              <div id="statsContainer">
+                <div class="mb-3">
+                  <small class="text-muted">Selected Year</small>
+                  <h5 id="statsYear" class="mb-0">2024</h5>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted">Total Fines</small>
+                  <h5 id="statsTotalFines" class="mb-0 text-primary">-</h5>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted">Highest Jurisdiction</small>
+                  <h5 id="statsTopJur" class="mb-0 text-success">-</h5>
+                </div>
+                <div class="mb-0">
+                  <small class="text-muted">Year-over-Year Change</small>
+                  <h5 id="statsChange" class="mb-0">-</h5>
+                </div>
               </div>
             </div>
           </div>
@@ -137,27 +150,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!-- D3 (for CSV loading) -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-    <!-- Page script -->
-    <script src="script.js"></script>
-    <script src="charts.js"></script>
-    <script src="advanced-chart.js"></script>
+    <!-- Page scripts -->
+    <script src="choroplethmap.js"></script>
+    <script src="lineplot.js"></script>
+    <script src="js/interactive-features.js"></script>
     <!-- Data modal -->
-    <div class="modal fade" id="dataModal" tabindex="-1" aria-labelledby="dataModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-sm modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="dataModalLabel">Chart data</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <!-- Populated by charts.js -->
-            <div id="dataModalBody"></div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- Removed: Data modal for charts (deprecated) -->
   </body>
 </html>
