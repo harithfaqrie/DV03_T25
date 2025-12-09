@@ -7,9 +7,7 @@
     }
 
     const DATA_PATHS = [
-      "./data/total_fines_2008-2024.csv",
-      "./data/total_fines_2008-2024 column.csv",
-      "./data/total_fines_2008-2024_column.csv"
+      "./data/total_fines_2008-2024.csv"
     ];
 
     const container = d3.select("#lineplot");
@@ -110,13 +108,13 @@
     }));
 
     origPlotData.unshift({
-      key: "Total",
+      key: "All",
       color: "#0d47a1",
       values: totalsByYear
     });
 
     // Filter state
-    let active = new Set(["Total"]);
+    let active = new Set(["All"]);
 
     // Controls (RESET + DROPDOWN)
     controlsWrap.html("")
@@ -135,8 +133,8 @@
       .text("Reset View")
       .attr("class", "reset-btn")
       .on("click", () => {
-        active = new Set(["Total"]);
-        sel.property("value", "Total");
+        active = new Set(["All"]);
+        sel.property("value", "All");
         render();
       });
 
@@ -147,10 +145,10 @@
     const sel = row.append("select")
       .attr("id", "method-select");
 
-    sel.append("option").attr("value", "Total").text("Total");
+    sel.append("option").attr("value", "All").text("All");
 
     origPlotData
-      .filter(s => s.key !== "Total")
+      .filter(s => s.key !== "All")
       .forEach(s => sel.append("option").attr("value", s.key).text(s.key));
 
     sel.on("change", function () {
@@ -158,21 +156,77 @@
       render();
     });
 
-    // DARK THEME (Below chart only)
-    const darkToggle = document.getElementById("lp-dark-toggle");
-    if (darkToggle) {
-      darkToggle.addEventListener("change", () => {
-        document.body.classList.toggle("dark-theme", darkToggle.checked);
-        render();
-      });
-    }
-
     // Overlay for hover
-    g.append("rect")
+    const overlay = g.append("rect")
       .attr("width", W)
       .attr("height", H)
       .style("fill", "transparent")
       .style("pointer-events", "all");
+
+    // ------------------------------
+    // TOOLTIP 
+    // ------------------------------
+    overlay.on("mousemove", (event) => {
+      const [mx] = d3.pointer(event);
+      const domain = xScale.domain();
+      if (!domain) return;
+
+      // Find nearest year
+      let closest = domain[0], minDist = Infinity;
+      domain.forEach(y => {
+        const dist = Math.abs(xScale(y) - mx);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = y;
+        }
+      });
+
+      const selected = [...active][0];
+
+      // CASE 1: ALL — show full table popup
+      if (selected === "All") {
+        let html = `<div style="font-weight:700;font-size:16px;margin-bottom:4px">${closest}</div>`;
+
+        origPlotData.forEach(s => {
+          const rec = s.values.find(v => v.year === closest);
+          const val = rec ? rec.value : 0;
+
+          html += `
+            <div style="margin:2px 0;color:${s.color};font-weight:600">
+              ${s.key} : ${d3.format(",")(val)}
+            </div>`;
+        });
+
+        tooltip
+          .style("display", "block")
+          .html(html)
+          .style("left", event.pageX + 15 + "px")
+          .style("top", event.pageY + 15 + "px");
+
+        return;
+      }
+
+      // CASE 2: Single method only
+      let html = `<div style="font-weight:700;font-size:16px;margin-bottom:4px">${closest}</div>`;
+
+      const activeSeries = origPlotData.find(s => s.key === selected);
+      if (activeSeries) {
+        const rec = activeSeries.values.find(v => v.year === closest);
+        const val = rec ? rec.value : 0;
+
+        html += `
+          <div style="margin:2px 0;color:${activeSeries.color};font-weight:700;">
+            ${selected} : ${d3.format(",")(val)}
+          </div>`;
+      }
+
+      tooltip
+        .style("display", "block")
+        .html(html)
+        .style("left", event.pageX + 15 + "px")
+        .style("top", event.pageY + 15 + "px");
+    })
+    .on("mouseleave", () => tooltip.style("display", "none"));
 
     render();
     renderSummary();
@@ -181,7 +235,7 @@
     function render() {
       g.selectAll(".lp-series").remove();
       svg.selectAll(".lp-endlabel").remove();
-      svg.selectAll(".axis-label").remove();   
+      svg.selectAll(".axis-label").remove();
 
       const plotData = origPlotData.filter(d => active.has(d.key));
 
@@ -189,16 +243,12 @@
       const yMax = d3.max(plotData.flatMap(s => s.values.map(v => v.value)));
       yScale.domain([0, yMax]).nice();
 
-      const gridColor = document.body.classList.contains("dark-theme")
-        ? "rgba(255,255,255,0.05)"
-        : "#edf2f8";
-
       // Grid
+      const gridColor = "#edf2f8";
       const yGrid = g.selectAll(".y-grid").data([null]);
       yGrid.enter().append("g").attr("class", "y-grid")
         .merge(yGrid)
         .call(d3.axisLeft(yScale).ticks(6).tickSize(-W).tickFormat(""));
-
       g.select(".y-grid").selectAll("line").attr("stroke", gridColor);
 
       // Axes
@@ -209,7 +259,7 @@
 
       yG.call(d3.axisLeft(yScale).ticks(6).tickFormat(d3.format(",")));
 
-      // AXIS LABELS -------------------------
+      // Axis labels
       svg.append("text")
         .attr("class", "axis-label")
         .attr("x", margin.left + W / 2)
@@ -227,7 +277,7 @@
         .style("font-weight", "700")
         .text("Fines");
 
-      // LINES
+      // Lines
       const series = g.selectAll(".lp-series")
         .data(plotData)
         .enter()
@@ -240,7 +290,7 @@
         .attr("stroke-width", settings.strokeWidth)
         .attr("d", d => lineGen(d.values));
 
-      // DOTS
+      // Dots
       series.selectAll("circle")
         .data(d => d.values.map(v => ({ ...v, series: d.key, color: d.color })))
         .enter()
@@ -250,14 +300,7 @@
         .attr("stroke", "#fff")
         .attr("stroke-width", 0.7)
         .attr("cx", d => xScale(String(d.year)))
-        .attr("cy", d => yScale(d.value))
-        .on("mousemove", (event, d) => {
-          tooltip.style("display", "block")
-            .html(`<strong>${d.series}</strong><br/>${d.year}<br/>${d3.format(",")(d.value)}`)
-            .style("left", event.pageX + 12 + "px")
-            .style("top", event.pageY + 12 + "px");
-        })
-        .on("mouseleave", () => tooltip.style("display", "none"));
+        .attr("cy", d => yScale(d.value));
 
       // END LABELS
       plotData.forEach(s => {
@@ -283,12 +326,12 @@
       const selectedMethod = [...active][0];
 
       const selectedTotal =
-        selectedMethod === "Total"
+        selectedMethod === "All"
           ? d3.sum(origPlotData[0].values, v => v.value)
           : d3.sum(raw, d => d[detectCol] === selectedMethod ? d._value : 0);
 
       const totals = origPlotData
-        .filter(s => s.key !== "Total")
+        .filter(s => s.key !== "All")
         .map(s => ({
           key: s.key,
           total: d3.sum(s.values, v => v.value),
@@ -340,8 +383,16 @@
       right.append("div")
         .style("color", "#64748b")
         .text(`Top: ${top.key}`);
+        const darkToggle = document.getElementById("lp-dark-toggle");
+if (darkToggle) {
+  darkToggle.addEventListener("change", () => {
+    document.body.classList.toggle("dark-theme", darkToggle.checked);
+    render();
+  });
+}
     }
   });
 })();
+
 
 

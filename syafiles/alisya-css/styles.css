@@ -1007,3 +1007,74 @@ body.dark-theme .lp-panel {
   margin-bottom: 8px;
   color: #0f172a;
 }
+/* ============================
+   NOTES & CONTEXT — COLUMN CHART
+   ============================ */
+
+.notes-section {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* Row layout for two cards */
+.notes-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Base card style */
+.notes-card {
+    flex: 1;
+    min-width: 300px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+/* Younger Card */
+.young-card {
+    background: #ffe6eb;
+    border-color: #f8c6d2;
+}
+
+.young-card h3 {
+    color: #c2185b;
+}
+
+/* Older Card */
+.older-card {
+    background: #e8f0ff;
+    border-color: #c7d8ff;
+}
+
+.older-card h3 {
+    color: #1e40af;
+}
+
+/* List text styling */
+.notes-card ul {
+    color: #475569;
+    line-height: 1.6;
+}
+
+/* Key Findings Box */
+.notes-keyfindings {
+    margin-top: 25px;
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.notes-keyfindings h3 {
+    margin-bottom: 10px;
+    color: #0f172a;
+}
+
+.notes-keyfindings p {
+    color: #475569;
+    line-height: 1.7;
+}

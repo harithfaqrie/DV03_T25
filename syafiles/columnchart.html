@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fines changed from 2008–2024 — Column Stacked Chart</title>
+  <title>Mobile Phone Use Fines — Column Stacked Chart</title>
 
   <link rel="stylesheet" href="alisya-css/styles.css">
   <script src="https://d3js.org/d3.v7.min.js"></script>
@@ -32,11 +32,14 @@
 </nav>
 
 <main class="dashboard-page">
-    <h1>Do younger drivers show higher fine rates than older drivers?</h1>
-    <p class="page-subtitle">Comparison of fines for Younger (under 25) vs Older drivers across jurisdictions.</p>
+
+    <!-- UPDATED TITLE + SUBTITLE -->
+    <h1>How Do Mobile Phone Use Fines Differ Between Younger (Under 25) and Older Drivers Across Australian Jurisdictions?</h1>
 
     <div class="chart-card" style="max-width:1100px;">
-        <h2>Do younger drivers (under 25) show higher fine rates across all jurisdictions?</h2>
+        
+        <!-- UPDATED CHART HEADING -->
+        <h2>Comparing Younger (Under 25) and Older Driver Fines Across Jurisdictions</h2>
 
         <div class="chart-inner" style="display:flex;flex-direction:column;gap:12px;">
 
@@ -52,29 +55,48 @@
             <!-- Legend -->
             <div id="col-legend" style="margin-top:12px;"></div>
 
-            <!-- Notes placed INSIDE chart-card -->
-            <div id="col-notes" class="lp-notes" style="margin-top:12px;">
-                <div class="notes-header">
-                    <div class="notes-title">Notes & Context</div>
-                </div>
-                <div class="notes-body">
-                    <p>
-                        This stacked column chart compares fines issued to Younger (under 25) and Older drivers
-                        across all Australian jurisdictions. The height of each bar represents the 
-                        <strong>total fines</strong> for that jurisdiction, and colours show the proportion of each age group.
-                    </p>
+            <!-- Notes & Context -->
+            <div id="col-notes" class="lp-notes notes-section">
 
-                    <p>
-                        Use the <strong>Jurisdiction</strong> dropdown to focus on a single state or territory, 
-                        and select <strong>Reset View</strong> to return to all jurisdictions.  
-                        Click items in the legend to toggle specific age groups on or off.
-                    </p>
+                <div class="notes-row">
 
+                    <!-- Younger Drivers Card -->
+                    <div class="notes-card young-card">
+                        <h3>Younger Drivers (Under 25)</h3>
+                        <ul>
+                            <li>Receive <strong>fewer fines overall</strong> compared to older drivers, mainly due to their smaller population size.</li>
+                            <li>Younger drivers may still exhibit a <strong>higher offence tendency</strong> relative to their licensed population share.</li>
+                            <li>New South Wales (NSW) and Queensland (QLD) record the highest younger-driver fines, driven by population density and strong enforcement presence.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Older Drivers Card -->
+                    <div class="notes-card older-card">
+                        <h3>Older Drivers (25+)</h3>
+                        <ul>
+                            <li>Contribute the <strong>largest total number of fines</strong> across every jurisdiction.</li>
+                            <li>This reflects demographic reality — older drivers make up the majority of licensed road users.</li>
+                            <li>Jurisdictions such as NSW, QLD and VIC show the highest totals, mirroring overall population and camera enforcement levels.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Key Findings Card -->
+                <div class="notes-keyfindings">
+                    <h3>Key Findings</h3>
                     <p>
-                        The summary values above the chart update automatically based on your selection, showing:
-                        <strong>Total fines</strong>, <strong>Younger</strong>, and <strong>Older</strong> driver totals.
+                        When comparing total fines, <strong>older drivers consistently receive more fines</strong> across all states and territories.
+                        This pattern aligns with population size rather than risk level.
+                    </p>
+                    <p>
+                        Younger drivers show a <strong>higher fine tendency</strong> relative to their smaller licensed population, suggesting meaningful behavioural differences, though population-adjusted data is needed for confirmation.
+                    </p>
+                    <p>
+                        The highest totals appear in <strong>NSW</strong> and <strong>QLD</strong>, influenced by population, infrastructure, and the extent of automated camera enforcement.
                     </p>
                 </div>
+
             </div>
 
         </div>
@@ -90,4 +112,5 @@
 <script src="./columnchart.js" defer></script>
 </body>
 </html>
+
 
