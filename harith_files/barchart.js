@@ -6,7 +6,7 @@
       return;
     }
 
-    const DATA_PATH = "./data/agegroup_most_fines.csv";
+    const DATA_PATH = "./data/agegroup_most_finecs.csv";
 
     const container = d3.select("#barchart");
     const legendWrap = d3.select("#bar-legend");

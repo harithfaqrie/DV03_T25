@@ -6,7 +6,7 @@
       return;
     }
 
-    const DATA_PATH = "./data/jurisdiction_highest_fines.csv";
+    const DATA_PATH = "./data/jurisdiction_highest_fcines.csv";
 
     const container = d3.select("#barchart2");
     const legendWrap = d3.select("#bar2-legend");
