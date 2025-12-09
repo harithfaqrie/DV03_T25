@@ -165,32 +165,65 @@
     // Expose updateStats globally so it can be called from other scripts
     window.updateKeyStats = updateStats;
 
-    // Quick Year Selection Buttons
-    document.querySelectorAll('.quick-year-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const year = parseInt(e.target.dataset.year);
-        const yearRange = document.getElementById('yearRange');
-        const yearDisplay = document.getElementById('yearDisplay');
-        
-        if (yearRange) yearRange.value = year;
-        if (yearDisplay) yearDisplay.textContent = year;
-        
-        // Trigger map update
-        if (window.renderChoropleth) window.renderChoropleth();
-        
-        // Update stats
-        updateStats(year);
-      });
-    });
+    // Update Jurisdiction Statistics
+    function updateJurStats(jur) {
+      const jurStatsName = document.getElementById('jurStatsName');
+      const jurStatsFines = document.getElementById('jurStatsFines');
+      const jurStatsAvg = document.getElementById('jurStatsAvg');
+      const jurStatsMax = document.getElementById('jurStatsMax');
+      const yearRange = document.getElementById('yearRange');
 
-    // Listen to year range changes to update stats
+      if (!window.finesByJurisdiction) return;
+
+      const currentYear = yearRange ? parseInt(yearRange.value) : 2024;
+
+      // Get fines for selected jurisdiction and year
+      const currentYearData = window.finesByJurisdiction[currentYear] || {};
+      const currentFines = currentYearData[jur] != null ? currentYearData[jur] : 0;
+
+      // Calculate total from all years (2008 to 2024)
+      let totalAllYears = 0;
+      for (let y = 2008; y <= 2024; y++) {
+        if (window.finesByJurisdiction[y] && window.finesByJurisdiction[y][jur] != null) {
+          totalAllYears += window.finesByJurisdiction[y][jur];
+        }
+      }
+
+      // Find all-time high for this jurisdiction
+      let maxFines = 0;
+      Object.entries(window.finesByJurisdiction).forEach(([year, data]) => {
+        if (data[jur] && data[jur] > maxFines) {
+          maxFines = data[jur];
+        }
+      });
+
+      // Update UI
+      if (jurStatsName) jurStatsName.textContent = jur;
+      if (jurStatsFines) jurStatsFines.textContent = currentFines.toLocaleString();
+      if (jurStatsAvg) jurStatsAvg.textContent = totalAllYears.toLocaleString();
+      if (jurStatsMax) jurStatsMax.textContent = maxFines.toLocaleString();
+    }
+
+    // Expose jurisdiction stats globally
+    window.updateJurStats = updateJurStats;
+
+    // Jurisdiction selector listener
+    const jurSelect = document.getElementById('jurSelect');
+    if (jurSelect) {
+      jurSelect.addEventListener('change', (e) => {
+        updateJurStats(e.target.value);
+      });
+      // Initial update with NSW
+      updateJurStats('NSW');
+    }
+
+    // Update jurisdiction stats when year changes
     const yearRange = document.getElementById('yearRange');
     if (yearRange) {
-      yearRange.addEventListener('input', (e) => {
-        updateStats(parseInt(e.target.value));
+      yearRange.addEventListener('change', () => {
+        const selectedJur = jurSelect ? jurSelect.value : 'NSW';
+        updateJurStats(selectedJur);
       });
-      // Initial stats update
-      updateStats(parseInt(yearRange.value));
     }
 
     // Export Options
