@@ -1,0 +1,20 @@
+"AGE_GROUP","DETECTION_METHOD","Sum(FINES)"
+"0-16","Fixed camera",2101
+"0-16","Fixed or mobile camera",4
+"0-16","Police issued",76
+"17-25","Fixed camera",9694
+"17-25","Fixed or mobile camera",3794
+"17-25","Mobile camera",3255
+"17-25","Police issued",21100
+"26-39","Fixed camera",27876
+"26-39","Fixed or mobile camera",11651
+"26-39","Mobile camera",16385
+"26-39","Police issued",34435
+"40-64","Fixed camera",28641
+"40-64","Fixed or mobile camera",11492
+"40-64","Mobile camera",20595
+"40-64","Police issued",25720
+"65 and over","Fixed camera",3701
+"65 and over","Fixed or mobile camera",1377
+"65 and over","Mobile camera",3311
+"65 and over","Police issued",3096

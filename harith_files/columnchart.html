@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fines changed from 2008–2024 — Column Stacked Chart</title>
+
+  <link rel="stylesheet" href="alisya-css/styles.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="index.html" class="nav-logo">Home</a>
+    </div>
+
+    <div class="nav-right">
+        <div class="dropdown">
+            <button class="dropbtn">Dashboard ▼</button>
+            <div class="dropdown-content">
+                <a href="choropleth.html">Choropleth Map</a>
+                <a href="lineplot.html">Line Plot Chart</a>
+                <a href="barchart.html">Bar Chart</a>
+                <a href="columnchart.html">Column Stacked Chart</a>
+            </div>
+        </div>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<main class="dashboard-page">
+    <h1>Do younger drivers show higher fine rates than older drivers?</h1>
+    <p class="page-subtitle">Comparison of fines for Younger (under 25) vs Older drivers across jurisdictions.</p>
+
+    <div class="chart-card" style="max-width:1100px;">
+        <h2>Do younger drivers (under 25) show higher fine rates across all jurisdictions?</h2>
+
+        <div class="chart-inner" style="display:flex;flex-direction:column;gap:12px;">
+
+            <!-- Summary Panel -->
+            <div id="col-summary" class="lp-summary" style="margin-bottom:6px;"></div>
+
+            <!-- Controls (Jurisdiction + Reset) -->
+            <div id="col-controls" style="margin-bottom:12px;"></div>
+
+            <!-- Chart -->
+            <div id="columnchart" class="chart-placeholder">Loading chart…</div>
+
+            <!-- Legend -->
+            <div id="col-legend" style="margin-top:12px;"></div>
+
+            <!-- Notes placed INSIDE chart-card -->
+            <div id="col-notes" class="lp-notes" style="margin-top:12px;">
+                <div class="notes-header">
+                    <div class="notes-title">Notes & Context</div>
+                </div>
+                <div class="notes-body">
+                    <p>
+                        This stacked column chart compares fines issued to Younger (under 25) and Older drivers
+                        across all Australian jurisdictions. The height of each bar represents the 
+                        <strong>total fines</strong> for that jurisdiction, and colours show the proportion of each age group.
+                    </p>
+
+                    <p>
+                        Use the <strong>Jurisdiction</strong> dropdown to focus on a single state or territory, 
+                        and select <strong>Reset View</strong> to return to all jurisdictions.  
+                        Click items in the legend to toggle specific age groups on or off.
+                    </p>
+
+                    <p>
+                        The summary values above the chart update automatically based on your selection, showing:
+                        <strong>Total fines</strong>, <strong>Younger</strong>, and <strong>Older</strong> driver totals.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>COS30045 Data Visualisation Project (Group 25)</p>
+    <p>By Alisya, Rasyidah, Harith</p>
+    <p>© 2025 Data Visualisation. All rights reserved.</p>
+</footer>
+
+<script src="./columnchart.js" defer></script>
+</body>
+</html>
+

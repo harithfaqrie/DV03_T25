@@ -1,200 +1,347 @@
-// filepath: [lineplot.js](http://_vscodecontentref_/0)
-// Line plot for comparison_young_older.csv — shows Young and Older only.
-// Requirements: legend multi-select, controls (position, scale, row, theme), palette blue/pink,
-// stroke-width 0.2, opacity 1, straight lines, dash 5,2, labels on lines, popup tooltip & side panel, animations.
-(function(){
-  document.addEventListener('DOMContentLoaded', async () => {
-    if (typeof d3 === 'undefined') { console.error('D3 missing'); return; }
-
-    const DATA_PATH = './data/comparison_young_older.csv';
-    const container = d3.select('#lineplot');
-    const legendWrap = d3.select('#lp-legend');
-    const panel = d3.select('#lp-panel');
-    const resetBtn = document.getElementById('lp-reset');
-
-    // layout
-    const fullW = 980, fullH = 420;
-    const margin = {top: 30, right: 20, bottom: 60, left: 72};
-    const W = fullW - margin.left - margin.right;
-    const H = fullH - margin.top - margin.bottom;
-
-    // colors: Older = blue, Young = pink (bold)
-    const palette = { Older: '#1f77b4', Young: '#e91e63' };
-
-    // svg
-    container.html('');
-    const svg = container.append('svg').attr('viewBox', `0 0 ${fullW} ${fullH}`).attr('width','100%');
-    const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
-    const xG = g.append('g').attr('transform', `translate(0,${H})`).attr('class','x-axis');
-    const yG = g.append('g').attr('class','y-axis');
-    const tooltip = d3.select('body').append('div').attr('class','lp-tooltip').style('display','none');
-
-    const xScale = d3.scaleBand().range([0, W]).padding(0.2);
-    let yScale = d3.scaleLinear().range([H, 0]);
-    const lineGen = d3.line()
-      .x(d => xScale(d.jurisdiction) + xScale.bandwidth()/2)
-      .y(d => yScale(d.value));
-
-    // load CSV
-    let raw;
-    try {
-      const res = await fetch(DATA_PATH);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      raw = d3.csvParse(await res.text());
-    } catch (err) {
-      container.html(`<div style="padding:12px;color:#a00;">Failed to load ${DATA_PATH}: ${err.message}</div>`);
-      console.error(err); return;
-    }
-
-    // identify columns
-    const cols = raw.columns.map(c => c.trim());
-    const low = cols.map(c => c.toLowerCase());
-    const jurIdx = low.indexOf('jurisdiction') >= 0 ? low.indexOf('jurisdiction') : (low.indexOf('state') >= 0 ? low.indexOf('state') : 0);
-    const jurCol = cols[jurIdx];
-    function findCol(regex){ const i = low.findIndex(c=> regex.test(c)); return i>=0 ? cols[i] : null; }
-    const youngCol = findCol(/young/i) || findCol(/under.*25|u25/i);
-    const olderCol = findCol(/older|over.*25|over25|25\+/i) || findCol(/older/i);
-
-    if (!youngCol || !olderCol) {
-      container.html(`<div style="padding:12px;color:#a00;">CSV must include 'young' and 'older' columns. Found: ${cols.join(', ')}</div>`);
+// lineplot.js - Line plot showing total fines by detection method over years
+(function () {
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (typeof d3 === "undefined") {
+      console.error("D3 missing");
       return;
     }
 
-    // prepare data (exclude other series)
-    const dataByJur = raw.map(r => ({
-      jurisdiction: r[jurCol] || r[cols[0]],
-      Young: + (r[youngCol] || 0),
-      Older: + (r[olderCol] || 0)
-    }));
+    const DATA_PATHS = [
+      "./data/total_fines_2008-2024.csv",
+      "./data/total_fines_2008-2024 column.csv",
+      "./data/total_fines_2008-2024_column.csv"
+    ];
 
-    const plotData = ['Older','Young'].map(key => ({
-      key,
-      color: palette[key],
-      values: dataByJur.map(d => ({ jurisdiction: d.jurisdiction, value: +d[key] }))
-    }));
+    const container = d3.select("#lineplot");
+    const panel = d3.select("#lp-panel");
+    const controlsWrap = d3.select("#lp-controls");
 
-    // active series (multi-select)
-    let active = new Set(plotData.map(s => s.key));
+    const fullW = 1200, fullH = 520;
+    const margin = { top: 30, right: 90, bottom: 70, left: 120 };
+    const W = fullW - margin.left - margin.right;
+    const H = fullH - margin.top - margin.bottom;
 
-    // truncation helper for long series names
-    function trunc(text, n=20){
-      if (!text) return '';
-      return text.length > n ? text.slice(0,n-1) + '…' : text;
+    const palette =
+      (d3.schemeTableau10 || [])
+        .concat(d3.schemeCategory10 || [])
+        .concat(d3.schemePaired || []);
+
+    const settings = {
+      strokeWidth: 2.6,
+      showLabels: true
+    };
+
+    // SVG Setup
+    container.html("");
+    const svg = container.append("svg")
+      .attr("viewBox", `0 0 ${fullW} ${fullH}`)
+      .attr("width", "100%");
+
+    const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+    const xG = g.append("g").attr("transform", `translate(0,${H})`);
+    const yG = g.append("g");
+
+    const tooltip = d3.select("body")
+      .append("div")
+      .attr("class", "lp-tooltip")
+      .style("display", "none");
+
+    let xScale = d3.scalePoint().range([0, W]).padding(0.5);
+    let yScale = d3.scaleLinear().range([H, 0]);
+
+    const lineGen = d3.line()
+      .x(d => xScale(String(d.year)))
+      .y(d => yScale(d.value))
+      .curve(d3.curveMonotoneX);
+
+    // Load dataset
+    let raw = null;
+    for (const p of DATA_PATHS) {
+      try {
+        const res = await fetch(p);
+        if (!res.ok) continue;
+        raw = d3.csvParse(await res.text());
+        break;
+      } catch {}
     }
+    if (!raw) return;
 
-    // initial render
-    render();
-    updateLegend();
+    // Column mappings
+    const cols = raw.columns.map(c => c.trim());
+    const low = cols.map(c => c.toLowerCase());
+    const colGuess = r => low.findIndex(c => r.test(c));
 
-    // only Reset control remains
-    resetBtn.addEventListener('click', ()=> {
-      active = new Set(plotData.map(s => s.key));
+    const yearCol = cols[colGuess(/^year/)] || cols[0];
+    const detectCol = cols[colGuess(/detection|method/)] || cols[1];
+    const sumCol = cols[colGuess(/fine|sum/)] || cols[2];
+
+    raw.forEach(r => {
+      r[yearCol] = String(r[yearCol]).trim();
+      r[detectCol] = String(r[detectCol]).trim();
+      r._value = +String(r[sumCol]).replace(/[^0-9.\-]/g, "") || 0;
+    });
+
+    const years = [...new Set(raw.map(r => r[yearCol]))].sort((a, b) => +a - +b);
+
+    // Group dataset
+    const grouped = d3.rollups(
+      raw,
+      rows => d3.sum(rows, r => r._value),
+      r => r[detectCol],
+      r => r[yearCol]
+    );
+
+    let origPlotData = grouped.map((d, i) => {
+      const mapYears = new Map(d[1]);
+      return {
+        key: d[0],
+        color: palette[i % palette.length],
+        values: years.map(y => ({
+          year: y,
+          value: mapYears.get(y) || 0
+        }))
+      };
+    });
+
+    // Add TOTAL Series
+    const totalsByYear = years.map(y => ({
+      year: y,
+      value: d3.sum(origPlotData, s => s.values.find(v => v.year == y).value)
+    }));
+
+    origPlotData.unshift({
+      key: "Total",
+      color: "#0d47a1",
+      values: totalsByYear
+    });
+
+    // Filter state
+    let active = new Set(["Total"]);
+
+    // Controls (RESET + DROPDOWN)
+    controlsWrap.html("")
+      .style("padding", "12px")
+      .style("background", "#fff")
+      .style("border-radius", "10px")
+      .style("border", "1px solid rgba(2,6,23,0.03)");
+
+    const row = controlsWrap.append("div")
+      .style("display", "flex")
+      .style("gap", "16px")
+      .style("align-items", "center")
+      .style("justify-content", "center");
+
+    row.append("button")
+      .text("Reset View")
+      .attr("class", "reset-btn")
+      .on("click", () => {
+        active = new Set(["Total"]);
+        sel.property("value", "Total");
+        render();
+      });
+
+    row.append("label")
+      .text("Detection method:")
+      .style("font-weight", "700");
+
+    const sel = row.append("select")
+      .attr("id", "method-select");
+
+    sel.append("option").attr("value", "Total").text("Total");
+
+    origPlotData
+      .filter(s => s.key !== "Total")
+      .forEach(s => sel.append("option").attr("value", s.key).text(s.key));
+
+    sel.on("change", function () {
+      active = new Set([this.value]);
       render();
     });
 
-    function render(){
-      // clear old endpoint labels
-      svg.selectAll('.lp-endlabel').remove();
-
-      // domains
-      xScale.domain(plotData[0].values.map(d=>d.jurisdiction));
-      const allValues = plotData.flatMap(s => s.values.map(v=> v.value));
-      const yMax = d3.max(allValues) || 1;
-      yScale = d3.scaleLinear().range([H,0]).domain([0, yMax]).nice();
-
-      // axes
-      xG.transition().duration(600).call(d3.axisBottom(xScale)).selectAll("text").attr("transform","rotate(-20)").style("text-anchor","end").style('font-weight','700');
-      yG.transition().duration(600).call(d3.axisLeft(yScale).ticks(6).tickFormat(d3.format(","))).selectAll('text').style('font-weight','700');
-
-      // series binding
-      const seriesSel = g.selectAll('.lp-series').data(plotData, d=>d.key);
-      seriesSel.exit().transition().duration(400).style('opacity',0).remove();
-      const sEnter = seriesSel.enter().append('g').attr('class','lp-series').style('opacity',0);
-      sEnter.append('path').attr('class','lp-line').attr('fill','none');
-      sEnter.append('g').attr('class','lp-points');
-      sEnter.transition().duration(600).style('opacity',1);
-      const series = sEnter.merge(seriesSel);
-
-      series.each(function(s){
-        const node = d3.select(this);
-        const visible = active.has(s.key);
-        node.style('display', visible ? null : 'none');
-
-        // bold solid lines
-        node.select('.lp-line')
-          .datum(s.values)
-          .transition().duration(600)
-          .attr('d', lineGen)
-          .attr('stroke', s.color)
-          .attr('stroke-width', 2.2)
-          .attr('stroke-opacity', 1)
-          .attr('stroke-dasharray', null);
-
-        // points
-        const pts = node.select('.lp-points').selectAll('circle').data(s.values, d=> d.jurisdiction);
-        pts.exit().transition().duration(300).attr('r',0).remove();
-        pts.enter().append('circle')
-          .attr('r', 3.2)
-          .attr('fill', s.color)
-          .attr('stroke', '#fff')
-          .attr('stroke-width', 0.6)
-          .on('mousemove', (event,d) => {
-            tooltip.style('display','block').html(`<strong style="font-weight:700">${s.key}</strong><br/>${d.jurisdiction}<br/>${d3.format(',')(Math.round(d.value))}`)
-              .style('left',(event.pageX+12)+'px').style('top',(event.pageY+10)+'px');
-          })
-          .on('mouseleave', ()=> tooltip.style('display','none'))
-          .on('click', (event,d) => showPanel(s.key, d))
-          .merge(pts)
-          .transition().duration(600)
-          .attr('cx', d => xScale(d.jurisdiction) + xScale.bandwidth()/2)
-          .attr('cy', d => yScale(d.value));
+    // DARK THEME (Below chart only)
+    const darkToggle = document.getElementById("lp-dark-toggle");
+    if (darkToggle) {
+      darkToggle.addEventListener("change", () => {
+        document.body.classList.toggle("dark-theme", darkToggle.checked);
+        render();
       });
+    }
 
-      // draw endpoint labels (svg coordinates, offset right)
+    // Overlay for hover
+    g.append("rect")
+      .attr("width", W)
+      .attr("height", H)
+      .style("fill", "transparent")
+      .style("pointer-events", "all");
+
+    render();
+    renderSummary();
+
+    // ---------------------- RENDER FUNCTION ----------------------
+    function render() {
+      g.selectAll(".lp-series").remove();
+      svg.selectAll(".lp-endlabel").remove();
+      svg.selectAll(".axis-label").remove();   
+
+      const plotData = origPlotData.filter(d => active.has(d.key));
+
+      xScale.domain(years);
+      const yMax = d3.max(plotData.flatMap(s => s.values.map(v => v.value)));
+      yScale.domain([0, yMax]).nice();
+
+      const gridColor = document.body.classList.contains("dark-theme")
+        ? "rgba(255,255,255,0.05)"
+        : "#edf2f8";
+
+      // Grid
+      const yGrid = g.selectAll(".y-grid").data([null]);
+      yGrid.enter().append("g").attr("class", "y-grid")
+        .merge(yGrid)
+        .call(d3.axisLeft(yScale).ticks(6).tickSize(-W).tickFormat(""));
+
+      g.select(".y-grid").selectAll("line").attr("stroke", gridColor);
+
+      // Axes
+      xG.call(d3.axisBottom(xScale))
+        .selectAll("text")
+        .attr("transform", "rotate(-20)")
+        .style("text-anchor", "end");
+
+      yG.call(d3.axisLeft(yScale).ticks(6).tickFormat(d3.format(",")));
+
+      // AXIS LABELS -------------------------
+      svg.append("text")
+        .attr("class", "axis-label")
+        .attr("x", margin.left + W / 2)
+        .attr("y", margin.top + H + 55)
+        .attr("text-anchor", "middle")
+        .style("font-weight", "700")
+        .text("Year");
+
+      svg.append("text")
+        .attr("class", "axis-label")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -(margin.top + H / 2))
+        .attr("y", margin.left - 90)
+        .attr("text-anchor", "middle")
+        .style("font-weight", "700")
+        .text("Fines");
+
+      // LINES
+      const series = g.selectAll(".lp-series")
+        .data(plotData)
+        .enter()
+        .append("g")
+        .attr("class", "lp-series");
+
+      series.append("path")
+        .attr("fill", "none")
+        .attr("stroke", d => d.color)
+        .attr("stroke-width", settings.strokeWidth)
+        .attr("d", d => lineGen(d.values));
+
+      // DOTS
+      series.selectAll("circle")
+        .data(d => d.values.map(v => ({ ...v, series: d.key, color: d.color })))
+        .enter()
+        .append("circle")
+        .attr("r", 4)
+        .attr("fill", d => d.color)
+        .attr("stroke", "#fff")
+        .attr("stroke-width", 0.7)
+        .attr("cx", d => xScale(String(d.year)))
+        .attr("cy", d => yScale(d.value))
+        .on("mousemove", (event, d) => {
+          tooltip.style("display", "block")
+            .html(`<strong>${d.series}</strong><br/>${d.year}<br/>${d3.format(",")(d.value)}`)
+            .style("left", event.pageX + 12 + "px")
+            .style("top", event.pageY + 12 + "px");
+        })
+        .on("mouseleave", () => tooltip.style("display", "none"));
+
+      // END LABELS
       plotData.forEach(s => {
-        if (!active.has(s.key)) return;
-        const last = s.values[s.values.length-1];
-        if (!last) return;
-        const x = margin.left + (xScale(last.jurisdiction) + xScale.bandwidth()/2) + 8;
-        const y = margin.top + yScale(last.value);
-        svg.append('text')
-          .attr('class','lp-endlabel')
-          .attr('x', x)
-          .attr('y', y)
-          .attr('fill', s.color)
-          .attr('font-weight', 700)
-          .attr('font-size', 13)
-          .attr('alignment-baseline','middle')
-          .attr('pointer-events','none')
-          .text(trunc(s.key, 22))
-          .style('opacity',0)
-          .transition().duration(600).style('opacity',1);
+        const last = s.values[s.values.length - 1];
+        svg.append("text")
+          .attr("class", "lp-endlabel")
+          .attr("x", margin.left + xScale(last.year) + 10)
+          .attr("y", margin.top + yScale(last.value))
+          .attr("fill", s.color)
+          .style("font-size", "12px")
+          .style("font-weight", "700")
+          .text(s.key);
       });
 
-      // external legend update
-      updateLegend();
+      renderSummary();
     }
 
-    function updateLegend(){
-      legendWrap.html('');
-      const legend = legendWrap.selectAll('.lp-leg').data(plotData).enter().append('div').attr('class','lp-leg')
-        .style('display','inline-flex').style('align-items','center').style('gap','8px').style('margin-right','10px').style('cursor','pointer')
-        .on('click', function(event, d){
-          if (active.has(d.key)) active.delete(d.key); else active.add(d.key);
-          if (active.size === 0) active.add(d.key);
-          render();
-        });
+    // ---------------------- SUMMARY PANEL ----------------------
+    function renderSummary() {
+      const fmt = d3.format(",");
 
-      legend.append('div').style('width','18px').style('height','12px').style('background', d=> d.color).style('border-radius','2px').style('border','1px solid rgba(0,0,0,0.06)')
-        .style('opacity', d => active.has(d.key) ? 1 : 0.25);
-      legend.append('div').text(d => d.key).style('font-size','13px').style('font-weight','700').style('text-decoration', d => active.has(d.key) ? 'none' : 'line-through');
+      const totalAll = d3.sum(raw, d => d._value);
+      const selectedMethod = [...active][0];
+
+      const selectedTotal =
+        selectedMethod === "Total"
+          ? d3.sum(origPlotData[0].values, v => v.value)
+          : d3.sum(raw, d => d[detectCol] === selectedMethod ? d._value : 0);
+
+      const totals = origPlotData
+        .filter(s => s.key !== "Total")
+        .map(s => ({
+          key: s.key,
+          total: d3.sum(s.values, v => v.value),
+          color: s.color
+        }))
+        .sort((a, b) => b.total - a.total);
+
+      const top = totals[0];
+
+      panel.html("");
+
+      const wrap = panel.append("div")
+        .style("display", "flex")
+        .style("gap", "48px")
+        .style("justify-content", "center")
+        .style("padding", "8px 4px");
+
+      // Total (All Groups)
+      const left = wrap.append("div").style("text-align", "center");
+      left.append("div")
+        .style("font-size", "28px")
+        .style("font-weight", "800")
+        .style("color", "#0f172a")
+        .text(fmt(totalAll));
+      left.append("div")
+        .style("color", "#64748b")
+        .style("font-size", "16px")
+        .style("font-weight", "600")
+        .text("Total fines (all groups)");
+
+      // Selected
+      const mid = wrap.append("div").style("text-align", "center");
+      mid.append("div")
+        .style("font-size", "28px")
+        .style("font-weight", "800")
+        .style("color", "#2563eb")
+        .text(fmt(selectedTotal));
+      mid.append("div")
+        .style("color", "#64748b")
+        .text("Selected method");
+
+      // Top method
+      const right = wrap.append("div").style("text-align", "center");
+      right.append("div")
+        .style("font-size", "28px")
+        .style("font-weight", "800")
+        .style("color", top.color)
+        .text(fmt(top.total));
+      right.append("div")
+        .style("color", "#64748b")
+        .text(`Top: ${top.key}`);
     }
-
-    function showPanel(seriesKey, datum){
-      panel.style('display','block').style('border-left','1px solid #eee').style('padding','8px').attr('aria-hidden', 'false');
-      panel.html(`<strong>${seriesKey}</strong><br/>Jurisdiction: ${datum.jurisdiction}<br/>Value: ${d3.format(',')(Math.round(datum.value))}`);
-      panel.style('transform','translateX(8px)').style('opacity',0).transition().duration(300).style('transform','translateX(0)').style('opacity',1);
-    }
-
   });
 })();
+
+

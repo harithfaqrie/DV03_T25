@@ -3,75 +3,90 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Age Group Fines — Bar Chart Dashboard</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Fines by Age Group — Bar Chart</title>
+
+  <link rel="stylesheet" href="harith-css/styles.css">
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
+
 <body>
 
 <!-- NAVBAR -->
 <nav class="navbar">
-  <div class="nav-left">
-      <a href="index.html" class="nav-logo">Home</a>
-  </div>
+    <div class="nav-left">
+        <a href="index.html" class="nav-logo">Home</a>
+    </div>
 
-  <div class="nav-right">
-      <div class="dropdown">
-          <button class="dropbtn">Dashboard ▼</button>
-          <div class="dropdown-content">
-              <a href="choropleth.html">Choropleth Map</a>
-              <a href="lineplot.html">Line Plot Chart</a>
-              <a href="barchart.html">Age Group Bar Chart</a>
-          </div>
-      </div>
-      <a href="about.html">About</a>
-  </div>
+    <div class="nav-right">
+        <div class="dropdown">
+            <button class="dropbtn">Dashboard ▼</button>
+            <div class="dropdown-content">
+                <a href="choropleth.html">Choropleth Map</a>
+                <a href="lineplot.html">Line Plot Chart</a>
+                <a href="barchart.html">Bar Chart</a>
+                <a href="columnchart.html">Column Stacked Chart</a>
+            </div>
+        </div>
+        <a href="about.html">About</a>
+    </div>
 </nav>
 
 <main class="dashboard-page">
-  <h1>Bar Chart Dashboard: Age Group Fines & Top Jurisdiction Fine (2024)</h1>
+    <h1>Mobile Phone Fines by Age Group</h1>
+    <p class="page-subtitle">Total fines issued across different age groups and detection methods.</p>
 
-  <!-- FILTER PANEL -->
-  <div class="filters">
-    <label>Jurisdiction:
-      <select id="bc-jur"></select>
-    </label>
+    <div class="chart-card" style="max-width:1100px;">
+        <h2>Which age group receives the most fines for mobile phone use while driving?</h2>
 
-    <label>Year:
-      <select id="bc-year"></select>
-    </label>
+        <div class="chart-inner" style="display:flex;flex-direction:column;gap:12px;">
 
-    <label>Aggregate:
-      <select id="bc-agg">
-        <option value="count">Count (raw)</option>
-        <option value="percent">Percent of total</option>
-      </select>
-    </label>
+            <!-- Summary Panel -->
+            <div id="bar-summary" class="lp-summary" style="margin-bottom:6px;"></div>
 
-    <button id="bc-reset" class="reset-btn">Reset</button>
-  </div>
+            <!-- Controls (Detection Method + Reset) -->
+            <div id="bar-controls" style="margin-bottom:12px;"></div>
 
-  <!-- AGE GROUP BAR CHART -->
-  <div class="chart-card">
-    <h2>Which age group receives the most fines for mobile phone use while driving?</h2>
-    <div id="barchart" class="chart-placeholder">[ D3.js AGE GROUP BAR CHART ]</div>
-    <div id="bc-legend" style="margin-top: 20px;"></div> 
-  </div>
+            <!-- Chart -->
+            <div id="barchart" class="chart-placeholder">Loading chart…</div>
 
-  <!-- JURISDICTION BAR CHART -->
-  <div class="chart-card">
-    <h2>Which jurisdiction recorded the highest mobile phone use fines in 2024?</h2>
-    <div id="jurisdictionbarchart" class="chart-placeholder">[ D3.js JURISDICTION BAR CHART ]</div>
-    <div id="jbc-legend" style="margin-top: 20px;"></div> 
-  </div>
+            <!-- Legend -->
+            <div id="bar-legend" style="margin-top:12px;"></div>
+
+            <!-- Notes -->
+            <div id="bar-notes" class="lp-notes" style="margin-top:12px;">
+                <div class="notes-header">
+                    <div class="notes-title">Notes & Context</div>
+                </div>
+                <div class="notes-body">
+                    <p>
+                        This column chart displays the total fines issued across different age groups 
+                        in Australia. The height of each column represents the total fines for that age group 
+                        under the selected detection method.
+                    </p>
+
+                    <p>
+                        Use the <strong>Detection Method</strong> dropdown to filter by a specific detection method 
+                        (e.g., Fixed Camera, Mobile Camera), and select <strong>Reset View</strong> to see all methods combined.
+                        Click items in the legend to toggle specific age groups on or off.
+                    </p>
+
+                    <p>
+                        The summary values above the chart update automatically based on your selection, showing:
+                        <strong>Total fines</strong> and <strong>Highest age group</strong>.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
 </main>
 
 <footer>
-  <p>© 2025 Data Visualisation Project.</p>
+    <p>COS30045 Data Visualisation Project (Group 25)</p>
+    <p>By Alisya, Rasyidah, Harith</p>
+    <p>© 2025 Data Visualisation. All rights reserved.</p>
 </footer>
 
-<script src="barchart.js"></script>
-<script src="jurisdictionbarchart.js"></script> 
-
+<script src="./barchart.js" defer></script>
 </body>
 </html>
