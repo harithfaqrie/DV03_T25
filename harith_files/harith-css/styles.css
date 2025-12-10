@@ -1,165 +1,237 @@
-/* =========================================================
-   CHART CARD CONTAINERS (OPTION B — Soft Card Box)
-========================================================= */
+
+/* ---------------------------
+   Card + content sizing
+   --------------------------- */
+.card-wide {
+  max-width: 1200px;       /* Option A: fixed max width */
+  margin: 0 auto 40px;
+}
 
 .soft-card {
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 32px;
-    max-width: 1200px;
-    margin: 0 auto 50px;
-    box-shadow: 0 8px 28px rgba(0,0,0,0.06);
-    border: 1px solid rgba(2,6,23,0.05);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 26px 28px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+  border: 1px solid rgba(2,6,23,0.05);
 }
 
-/* Chart container */
-.chart-placeholder {
-    padding: 10px 0;
-    min-height: 420px;
+/* Chart heading */
+.chart-heading {
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+  font-weight: 800;
 }
 
-/* Prevent SVG overflow issues */
-.chart-card {
-    overflow: hidden;
+/* Align summary and controls */
+.summary-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
 }
 
-/* Make rendered SVG scale correctly */
-.chart-placeholder svg {
-    width: 100% !important;
-    height: auto !important;
+/* center the summary block */
+.centered-summary {
+  flex: 1 1 360px;
+  min-width: 260px;
+  max-width: 480px;
 }
 
-
-/* =========================================================
-   SUMMARY & CONTROLS ALIGNMENT
-========================================================= */
-
-.lp-summary {
-    margin-bottom: 16px;
+/* controls inline */
+.controls-inline {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex: 1 1 380px;
+  justify-content: flex-end;
 }
 
-.lp-controls {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    padding: 10px 12px;
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid rgba(2,6,23,0.05);
-    box-shadow: 0 6px 18px rgba(2,6,23,0.03);
-    margin-bottom: 18px;
+/* Individual control elements (keeps Reset blue) */
+.controls-inline label {
+  font-weight: 700;
+  margin-right: 8px;
 }
 
-.lp-controls select {
-    padding: 8px 12px;
-    background: #f8fafc;
-    border-radius: 6px;
-    border: 1px solid #cbd5e1;
-    font-size: 15px;
+.controls-inline select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  min-width: 180px;
 }
 
 .reset-btn {
-    background: #1f77b4;
-    color: white;
-    padding: 8px 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 14px;
+  background: #1976b5;  /* blue */
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(25,118,181,0.18);
 }
-.reset-btn:hover {
-    background: #155a8a;
-}
+.reset-btn:hover { transform: translateY(-1px); }
 
-
-/* =========================================================
-   LEGENDS
-========================================================= */
-
-#bar-legend, #bar2-legend {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 18px;
+/* Chart box with dashed border (single) */
+.chart-box {
+  margin-top: 10px;
+  padding: 22px;
+  border-radius: 10px;
+  border: 2px dashed rgba(0,0,0,0.12);
+  background: linear-gradient(180deg, rgba(2,6,23,0.01), rgba(255,255,255,0.01));
+  overflow: hidden;
 }
 
-.lg {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
+/* Chart placeholder (svg will scale to width) */
+.chart-placeholder {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;   /* larger card */
+  position: relative;
 }
 
-.lg div {
-    width: 18px;
-    height: 12px;
-    border-radius: 3px;
+/* svg responsive and centered inside placeholder */
+.chart-placeholder svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+  pointer-events: auto;
 }
 
-
-/* =========================================================
-   NOTES & CONTEXT
-========================================================= */
-
-.lp-notes {
-    background: #fff;
-    padding: 16px 20px;
-    border-radius: 12px;
-    margin-top: 20px;
-    border: 1px dashed rgba(2,6,23,0.08);
-    box-shadow: 0 6px 18px rgba(11,108,255,0.03);
+/* Legend row */
+.legend-row {
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin-top: 18px;
+  flex-wrap:wrap;
 }
 
-.notes-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* Legend item */
+.legend-row .lg {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+}
+
+/* Notes & context and Key findings boxes */
+.notes-wrapper {
+  margin-top: 18px;
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+}
+
+.notes-card, .findings-card {
+  background:#fff;
+  border-radius:8px;
+  padding:14px 16px;
+  box-shadow: 0 6px 16px rgba(11,108,255,0.03);
+  border: 1px dashed rgba(2,6,23,0.06);
+  max-width: 720px;
+  flex: 1 1 48%;
 }
 
 .notes-title {
-    font-size: 1rem;
-    font-weight: 800;
+  font-weight:800;
+  margin-bottom:8px;
 }
 
-.notes-body {
-    margin-top: 12px;
-    font-size: 0.95rem;
-    color: #334155;
-    line-height: 1.6;
-}
+.notes-body { color:#334155; line-height:1.5; }
 
-
-/* =========================================================
-   AXIS LABELS (close to chart but no overlap)
-========================================================= */
-
-.axis-label {
-    font-size: 16px;
-    font-weight: 700;
-    fill: #0f172a;
-}
-
-
-/* =========================================================
-   TOOLTIP
-========================================================= */
-
+/* Tooltip */
 .lp-tooltip {
-    position: absolute;
-    background: white;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    pointer-events: none;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-    border: 1px solid rgba(0,0,0,0.1);
-    z-index: 9999;
+  position: absolute;
+  background: #ffffff;
+  color: #1f1f23;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }
+
+/* Axis text style improvements */
+.x-axis text, .y-axis text {
+  fill:#0f172a;
+  font-weight:700;
+}
+
+/* axis label styling inside chart */
+.axis-label {
+  font-weight:700;
+  font-size:14px;
+  fill:#0f172a;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .chart-box { padding: 18px; }
+  .chart-placeholder { min-height: 360px; }
+  .centered-summary { max-width: 420px; }
+  .controls-inline { justify-content: flex-start; }
+}
+
+@media (max-width: 700px) {
+  .summary-controls-row { flex-direction: column-reverse; align-items:flex-start; gap:12px; }
+  .notes-card, .findings-card { flex: 1 1 100%; max-width: 100%; }
+  .controls-inline { width:100%; justify-content:flex-start; }
+}
+/* Summary Panel Wrapper */
+.summary-panel {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 10px auto 25px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(2,6,23,0.06);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+    max-width: 700px;
+}
+
+/* Summary boxes */
+.summary-box {
+    text-align: center;
+}
+
+/* Large numbers */
+.summary-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+/* Highlighted number (top category) */
+.summary-number.highlight {
+    color: #1f77b4;
+}
+
+/* Small label */
+.summary-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 6px;
+}
+
+
+
+
 
 
 
