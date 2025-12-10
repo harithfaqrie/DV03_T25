@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fines by Age Group — Bar Chart</title>
+  <title>Mobile Phone Use Fines — Bar Charts</title>
 
+  <link rel="stylesheet" href="main-css/styles.css">
   <link rel="stylesheet" href="harith-css/styles.css">
+  <link rel="stylesheet" href="main-css/barchart-styles.css">
+
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 
@@ -32,61 +35,99 @@
 </nav>
 
 <main class="dashboard-page">
-    <h1>Mobile Phone Fines by Age Group</h1>
-    <p class="page-subtitle">Total fines issued across different age groups and detection methods.</p>
 
-    <div class="chart-card" style="max-width:1100px;">
+    <!-- ========================================================= -->
+    <!-- CHART 1 — MOBILE PHONE FINES BY AGE GROUP -->
+    <!-- ========================================================= -->
+
+    <h1>Mobile Phone Fines by Age Group</h1>
+    <p class="page-subtitle">Total fines across age groups and detection methods.</p>
+
+    <div class="chart-card soft-card">
+
         <h2>Which age group receives the most fines for mobile phone use while driving?</h2>
 
-        <div class="chart-inner" style="display:flex;flex-direction:column;gap:12px;">
+        <div id="bar-summary" class="lp-summary"></div>
 
-            <!-- Summary Panel -->
-            <div id="bar-summary" class="lp-summary" style="margin-bottom:6px;"></div>
+        <div id="bar-controls" class="lp-controls"></div>
 
-            <!-- Controls (Detection Method + Reset) -->
-            <div id="bar-controls" style="margin-bottom:12px;"></div>
+        <div id="barchart" class="chart-placeholder"></div>
 
-            <!-- Chart -->
-            <div id="barchart" class="chart-placeholder">Loading chart…</div>
+        <div id="bar-legend"></div>
 
-            <!-- Legend -->
-            <div id="bar-legend" style="margin-top:12px;"></div>
-
-            <!-- Notes -->
-            <div id="bar-notes" class="lp-notes" style="margin-top:12px;">
-                <div class="notes-header">
-                    <div class="notes-title">Notes & Context</div>
-                </div>
-                <div class="notes-body">
-                    <p>
-                        This column chart displays the total fines issued across different age groups 
-                        in Australia. The height of each column represents the total fines for that age group 
-                        under the selected detection method.
-                    </p>
-
-                    <p>
-                        Use the <strong>Detection Method</strong> dropdown to filter by a specific detection method 
-                        (e.g., Fixed Camera, Mobile Camera), and select <strong>Reset View</strong> to see all methods combined.
-                        Click items in the legend to toggle specific age groups on or off.
-                    </p>
-
-                    <p>
-                        The summary values above the chart update automatically based on your selection, showing:
-                        <strong>Total fines</strong> and <strong>Highest age group</strong>.
-                    </p>
-                </div>
+        <div id="bar-notes" class="lp-notes">
+            <div class="notes-header">
+                <div class="notes-title">Notes & Context</div>
             </div>
-
+            <div class="notes-body">
+                <p>
+                    Younger and middle-aged drivers (17–25 and 26–39) consistently record the highest numbers of fines.
+                    Detection method filtering helps reveal differences between police-issued fines and camera-detected offences.
+                </p>
+                <p>
+                    This supports the research question:
+                    <strong>“Which age group receives the most fines for mobile phone use while driving?”</strong>
+                </p>
+                <p>
+                    The summary panel above dynamically updates based on filtering.
+                </p>
+            </div>
         </div>
+
     </div>
+
+
+    <!-- ========================================================= -->
+    <!-- CHART 2 — MOBILE PHONE FINES BY JURISDICTION -->
+    <!-- ========================================================= -->
+
+    <h1>Mobile Phone Fines by Jurisdiction (2024)</h1>
+    <p class="page-subtitle">Fines issued across all Australian jurisdictions.</p>
+
+    <div class="chart-card soft-card">
+
+        <h2>Which jurisdiction recorded the highest fines in 2024?</h2>
+
+        <div id="bar2-summary" class="lp-summary"></div>
+
+        <div id="bar2-controls" class="lp-controls"></div>
+
+        <div id="barchart2" class="chart-placeholder"></div>
+
+        <div id="bar2-legend"></div>
+
+        <div id="bar2-notes" class="lp-notes">
+            <div class="notes-header">
+                <div class="notes-title">Notes & Context</div>
+            </div>
+            <div class="notes-body">
+                <p>
+                    NSW consistently records the highest fines due to strong enforcement and early adoption
+                    of mobile detection cameras.
+                </p>
+                <p>
+                    Sorting reveals different patterns across states, directly answering the research question:
+                    <strong>“Which jurisdiction recorded the highest mobile phone use fines in 2024?”</strong>
+                </p>
+                <p>
+                    The summary panel updates dynamically as sorting or filters change.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
 </main>
 
 <footer>
     <p>COS30045 Data Visualisation Project (Group 25)</p>
-    <p>By Alisya, Rasyidah, Harith</p>
-    <p>© 2025 Data Visualisation. All rights reserved.</p>
 </footer>
 
 <script src="./barchart.js" defer></script>
 </body>
 </html>
+
+
+
+
+

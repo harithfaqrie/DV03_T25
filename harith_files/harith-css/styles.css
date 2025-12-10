@@ -1,554 +1,166 @@
-/* ------------------------------------------------------
-   GLOBAL BASE STYLES (from Alisya CSS)
-------------------------------------------------------- */
+/* =========================================================
+   CHART CARD CONTAINERS (OPTION B — Soft Card Box)
+========================================================= */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Inter", Arial, sans-serif;
+.soft-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 32px;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+    border: 1px solid rgba(2,6,23,0.05);
 }
 
-body {
-    background: #f5f7fb;
-    color: #222;
-    line-height: 1.6;
+/* Chart container */
+.chart-placeholder {
+    padding: 10px 0;
+    min-height: 420px;
 }
 
-/* ------------------------------------------------------
-   NAVIGATION BAR (from Alisya CSS)
-------------------------------------------------------- */
+/* Prevent SVG overflow issues */
+.chart-card {
+    overflow: hidden;
+}
 
-.navbar {
-    background: #1f1f23;
-    padding: 18px 40px;
+/* Make rendered SVG scale correctly */
+.chart-placeholder svg {
+    width: 100% !important;
+    height: auto !important;
+}
+
+
+/* =========================================================
+   SUMMARY & CONTROLS ALIGNMENT
+========================================================= */
+
+.lp-summary {
+    margin-bottom: 16px;
+}
+
+.lp-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid rgba(2,6,23,0.05);
+    box-shadow: 0 6px 18px rgba(2,6,23,0.03);
+    margin-bottom: 18px;
+}
+
+.lp-controls select {
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+}
+
+.reset-btn {
+    background: #1f77b4;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+}
+.reset-btn:hover {
+    background: #155a8a;
+}
+
+
+/* =========================================================
+   LEGENDS
+========================================================= */
+
+#bar-legend, #bar2-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.lg div {
+    width: 18px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+
+/* =========================================================
+   NOTES & CONTEXT
+========================================================= */
+
+.lp-notes {
+    background: #fff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border: 1px dashed rgba(2,6,23,0.08);
+    box-shadow: 0 6px 18px rgba(11,108,255,0.03);
+}
+
+.notes-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
-    position: sticky;
-    top: 0;
-    z-index: 999;
 }
 
-.nav-logo {
-    color: #ffffff;
-    font-size: 1.1rem;
+.notes-title {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.notes-body {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   AXIS LABELS (close to chart but no overlap)
+========================================================= */
+
+.axis-label {
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    fill: #0f172a;
 }
 
-.nav-right a {
-    margin-left: 20px;
-    color: #ffffff;
-    text-decoration: none;
-    padding-bottom: 2px;
-    transition: 0.2s;
-}
 
-.nav-right a:hover {
-    border-bottom: 2px solid #ffffff;
-}
+/* =========================================================
+   TOOLTIP
+========================================================= */
 
-/* Dropdown menu */
-.nav-right .dropdown { position: relative; display: inline-block; }
-.nav-right .dropbtn {
-  cursor: pointer;
-  padding: 8px 14px;
-  border-radius: 6px;
-  background: transparent;
-  border: none;
-  font-weight: 700;
-  color: #fff;
-}
-
-.nav-right .dropdown-content {
-  display: none;
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 180px;
-  background: #fff;
-  border: 1px solid rgba(0,0,0,0.08);
-  box-shadow: 0 8px 20px rgba(11,22,38,0.06);
-  border-radius: 6px;
-  padding: 6px 0;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 160ms ease, transform 160ms ease;
-  z-index: 1200;
-}
-
-.nav-right .dropdown:hover .dropdown-content,
-.nav-right .dropdown:focus-within .dropdown-content {
-  display: block;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.nav-right .dropdown-content {
-  background: #ffffff !important;
-  color: #111 !important;
-  border: 1px solid rgba(0,0,0,0.06) !important;
-  box-shadow: 0 8px 20px rgba(11,22,38,0.06) !important;
-  border-radius: 8px;
-  padding: 8px 0;
-}
-
-.nav-right .dropdown-content a {
-  background: transparent !important;
-  color: #111 !important;
-  font-weight: 600;
-  display: block;
-  padding: 8px 12px;
-  color: #0f172a;
-  text-decoration: none;
-}
-
-.nav-right .dropdown-content a:hover {
-  background: rgba(0,0,0,0.04);
-}
-
-.navbar .nav-left a,
-.navbar .nav-left .dropbtn,
-.navbar .nav-right a,
-.navbar .nav-right .dropbtn {
-  color: #fff;
-  font-weight: 700;
-}
-
-/* ------------------------------------------------------
-   DASHBOARD PAGE LAYOUT
-------------------------------------------------------- */
-
-.dashboard-page {
-  padding: 50px 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.dashboard-page h1 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-    color: #1f1f23;
-}
-
-.page-subtitle {
-    color: #555;
-    font-size: 1rem;
-    margin-bottom: 20px;
-}
-
-/* ------------------------------------------------------
-   CHART CARDS
-------------------------------------------------------- */
-
-.chart-card {
-  background: #ffffff;
-  padding: 25px 30px;
-  border-radius: 14px;
-  margin: 20px auto 30px;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
-  max-width: 1200px;
-}
-
-.chart-card h2 {
-    margin-bottom: 10px;
-    color: #1f1f23;
-    font-size: 1.3rem;
-}
-
-.chart-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.chart-placeholder {
-    height: 520px;
-    border-radius: 10px;
-    border: 2px dashed #ccc;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #666;
-    background: linear-gradient(180deg,#eef6ff,#ffffff);
-    font-size: 1rem;
-}
-
-/* ------------------------------------------------------
-   BAR CHART SPECIFIC STYLES
-------------------------------------------------------- */
-
-/* Bar chart summary styling */
-#bar-summary {
-  max-width: 1100px;
-  margin: 8px auto;
-  display: flex;
-  justify-content: flex-start;
-  gap: 12px;
-  align-items: center;
-  background: transparent;
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  box-shadow: none;
-}
-
-.lp-summary-inner {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.lp-total {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.lp-total-number {
-  font-size: 32px;
-  font-weight: 800;
-  color: #0b2440;
-}
-
-.lp-total-label {
-  font-size: 14px;
-  color: #334155;
-}
-
-.lp-stats {
-  display: flex;
-  gap: 10px;
-}
-
-.lp-stat-card {
-  min-width: 120px;
-}
-
-.lp-stat-num {
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.lp-stat-label {
-  color: #475569;
-  font-size: 12px;
-}
-
-/* Bar chart controls styling */
-#bar-controls {
-  max-width: 1100px;
-  margin: 8px auto 12px;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 8px 10px;
-  background: #fff;
-  border-radius: 8px;
-  border: 1px solid rgba(2,6,23,0.04);
-  box-shadow: 0 6px 18px rgba(2,6,23,0.03);
-}
-
-#bar-controls label {
-  font-weight: 700;
-  color: #0f172a;
-}
-
-#bar-controls select {
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid #e6eef6;
-  background: #f8fafc;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-/* Reset button */
-.reset-btn {
-  background: #1f77b4;
-  color: white;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 14px;
-  transition: background 0.18s ease, transform 0.12s ease;
-}
-
-.reset-btn:hover {
-  background: #155a8a;
-  transform: translateY(-2px);
-}
-
-/* Axes */
-.x-axis, .y-axis {
-  font-size: 12px;
-}
-
-.x-axis text, .y-axis text {
-  fill: #0f172a;
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.x-axis line, .y-axis line, .x-grid line {
-  stroke: #edf2f8;
-}
-
-.x-axis path, .y-axis path {
-  stroke: #334155;
-  stroke-width: 1.2;
-}
-
-.y-axis line {
-  display: none;
-}
-
-/* Bar segments */
-.bar-segment {
-  cursor: pointer;
-  transition: opacity 0.18s ease, transform 0.28s ease;
-  rx: 3;
-  ry: 3;
-}
-
-.bar-segment:hover {
-  opacity: 0.85;
-  filter: brightness(1.08);
-}
-
-.bar-label {
-  font-size: 11px;
-  font-weight: 600;
-  fill: #fff;
-  pointer-events: none;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-/* Legend */
-#bar-legend {
-  max-width: 1100px;
-  margin: 10px auto 0;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  border-top: 1px solid rgba(2,6,23,0.04);
-  background: transparent;
-}
-
-#bar-legend .lg {
-  background: transparent;
-  padding: 6px 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-#bar-legend .lg:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(11,108,255,0.04);
-}
-
-#bar-legend .lg div:first-child {
-  width: 18px;
-  height: 12px;
-  border-radius: 3px;
-}
-
-.bar-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.95rem;
-  margin-right: 20px;
-}
-
-.legend-color {
-  width: 18px;
-  height: 12px;
-  border-radius: 3px;
-}
-
-/* Notes & Context */
-.bar-notes,
-.lp-notes {
-  max-width: 1100px;
-  margin: 12px auto;
-  background: #fff;
-  border-radius: 10px;
-  padding: 12px 16px;
-  box-shadow: 0 6px 18px rgba(11,108,255,0.03);
-  border: 1px dashed rgba(2,6,23,0.06);
-}
-
-.bar-notes .notes-header,
-.lp-notes .notes-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.bar-notes .notes-title,
-.lp-notes .notes-title {
-  font-weight: 800;
-  font-size: 1rem;
-  color: #0f172a;
-}
-
-.bar-notes .notes-body,
-.lp-notes .notes-body {
-  margin-top: 10px;
-  color: #334155;
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.bar-notes .notes-body p,
-.lp-notes .notes-body p {
-  margin-bottom: 10px;
-}
-
-.bar-notes .notes-body p:last-child,
-.lp-notes .notes-body p:last-child {
-  margin-bottom: 0;
-}
-
-.bar-notes .notes-body strong,
-.lp-notes .notes-body strong {
-  font-weight: 700;
-  color: #0b2440;
-}
-
-/* ------------------------------------------------------
-   FOOTER
-------------------------------------------------------- */
-
-footer {
-    background: #1f1f23;
-    padding: 30px;
-    margin-top: 50px;
-    text-align: center;
-    color: #c7c7c7;
-    font-size: 0.9rem;
-    letter-spacing: 0.5px;
-    border-top: 3px solid #2e2f33;
-}
-
-footer p {
-    margin: 5px 0;
-}
-
-/* ------------------------------------------------------
-   RESPONSIVE DESIGN
-------------------------------------------------------- */
-
-@media (max-width: 1000px) {
-  .chart-card {
-    padding: 20px;
-  }
-}
-
-@media (max-width: 768px) {
-  .navbar {
-    padding: 12px 20px;
-    flex-direction: column;
-    height: auto;
-    gap: 12px;
-  }
-
-  .nav-left, .nav-right {
-    width: 100%;
-  }
-
-  .nav-right {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .dashboard-page {
-    padding: 30px 15px;
-  }
-
-  .dashboard-page h1 {
-    font-size: 1.6rem;
-  }
-
-  .chart-card {
-    padding: 18px;
-    max-width: 100%;
-  }
-
-  .chart-card h2 {
-    font-size: 1.1rem;
-  }
-
-  .summary-stats {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  #bar-legend {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .bar-legend-item {
-    margin-right: 0;
-  }
-
-  .chart-placeholder {
-    min-height: 300px;
-  }
-}
-
-@media (max-width: 480px) {
-  .dashboard-page {
-    padding: 15px;
-  }
-
-  .dashboard-page h1 {
-    font-size: 1.3rem;
-  }
-
-  .chart-card {
-    padding: 15px;
-  }
-
-  .navbar {
-    padding: 10px;
-  }
-
-  #bar-controls {
-    justify-content: center;
-  }
-
-  #bar-controls label {
-    display: none;
-  }
-}
-
-/* Tooltip styling */
 .lp-tooltip {
-  position: absolute;
-  background: #ffffff;
-  color: #1f1f23;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 10000;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+    position: absolute;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    border: 1px solid rgba(0,0,0,0.1);
+    z-index: 9999;
 }
+
+
+
+
