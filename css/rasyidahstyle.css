@@ -1,0 +1,167 @@
+#mapContainer {
+  background: linear-gradient(180deg, var(--card), #fbfdff);
+  border-radius: 8px;
+}
+
+#mapContainer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.state {
+  cursor: pointer;
+}
+
+.state:hover {
+  opacity: 0.8;
+}
+
+.df-tooltip {
+  position: fixed;
+  pointer-events: none;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 1000;
+}
+
+:root {
+  /* Color tokens (light theme defaults) */
+  --bg: #f8f9fa;
+  --text: #08263a;
+  --card: #ffffff;
+  --muted: #6c757d;
+  --map-zero: #e9f2fb; /* light map color */
+  --map-max: #2b6cb0;  /* primary map color */
+  --accent: #0d6efd;
+}
+
+.theme-dark {
+  --bg: #0b1220;
+  --text: #e6eef6;
+  --card: #0f1724;
+  --muted: #9aa6b2;
+  --map-zero: #071628;
+  --map-max: #6fb3ff;
+  --accent: #66b2ff;
+}
+
+/* Apply theme colors to body and cards */
+body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.card {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+}
+
+.text-muted {
+  color: var(--muted) !important;
+}
+
+/* Dark mode specific adjustments */
+.theme-dark .navbar {
+  background-color: var(--card) !important;
+}
+
+.theme-dark .form-control,
+.theme-dark .form-select {
+  background-color: #1a2332;
+  color: var(--text);
+  border-color: #2d3748;
+}
+
+.theme-dark .alert {
+  background-color: #1a2332;
+  border-color: #2d3748;
+  color: var(--text);
+}
+
+/* Smooth transitions for theme changes */
+body, .card, .form-control, .form-select {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+#mapContainer {
+  background: linear-gradient(180deg, var(--card), #fbfdff);
+}
+
+/* ===========================
+   HEADER STYLES
+   =========================== */
+nav.navbar {
+  background-color: var(--card) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text) !important;
+}
+
+.navbar-nav .nav-link {
+  color: var(--text) !important;
+  font-weight: 500;
+  margin: 0 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--accent) !important;
+}
+
+.theme-dark nav.navbar {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===========================
+   FOOTER STYLES
+   =========================== */
+footer {
+  background-color: var(--card);
+  color: var(--text);
+  padding: 2rem 0;
+  margin-top: 3rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+footer h5 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+footer p,
+footer a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+footer a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+footer .list-unstyled li {
+  margin-bottom: 0.5rem;
+}
+
+.theme-dark footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mobile Phone Use Enforcement — Overview</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Optional project stylesheet -->
+    <link rel="stylesheet" href="css/rasyidahstyle.css" />
+  </head>
+  <body class="bg-light text-dark">
+    <nav class="navbar bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="#">Mobile Phone Use Enforcement</a>
+      </div>
+    </nav>
+
+    <main class="container my-4">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h3>
+                How does the total fines collected from mobile phone use fines vary by jurisdiction and year?
+              </h3>
+              <div id="tooltip" style="position: absolute; background-color: lightgray; padding: 5px; border: 1px solid black; display: none;"></div>
+
+
+              <div class="d-flex align-items-center mb-3">
+                <label for="yearRange" class="me-3 mb-0 fw-semibold">Year</label>
+                <input
+                  type="range"
+                  id="yearRange"
+                  min="2008"
+                  max="2024"
+                  value="2024"
+                  class="form-range flex-grow-1"
+                  aria-label="Select year between 2008 and 2024"
+                />
+                <span id="yearDisplay" class="badge bg-primary text-white ms-3" role="status" aria-live="polite">2024</span>
+              </div>
+
+              <div id="mapContainer" class="border rounded p-0" style="min-height: 320px;">
+                <!-- Interactive Map will be rendered here by script.js -->
+              </div>
+              <p class="mt-3">
+                Explore the map by selecting different states. Hover over each state to see the total fines for that state in the selected year. Click on any state to focus on its data for a more detailed view.
+              </p>
+              <!-- Key Findings for Map Section -->
+              <div class="card bg-light mt-3">
+                <div class="card-body">
+                  <h6 class="mb-2">Key Findings - Jurisdiction Variation</h6>
+                  <p class="small mb-2">The total fines collected from mobile phone use enforcement vary significantly across different Australian jurisdictions and years.</p>
+                  <ul class="small mb-0">
+                    <li><strong>New South Wales (NSW):</strong> Stands out with the highest total fines, collecting over 1.38 million in fines, which is much more than any other state. This indicates that NSW has had a significantly higher volume of mobile phone use enforcement compared to other regions.</li>
+                    <li><strong>Victoria (VIC):</strong> Follows with the second-highest total fines, collecting around 686,000 in fines, roughly half of what NSW collects, but still a substantial amount.</li>
+                    <li><strong>Queensland (QLD):</strong> Shows a high total, with approximately 587,000 in fines collected. While lower than NSW and VIC, it remains one of the larger contributors.</li>
+                    <li><strong>Western Australia (WA) & South Australia (SA):</strong> Have considerably lower totals, with WA collecting around 204,000 fines and SA around 166,000. These jurisdictions show less mobile phone use enforcement compared to the larger states.</li>
+                    <li><strong>Tasmania (TAS) & Northern Territory (NT):</strong> Are at the bottom of the list, collecting relatively small amounts—TAS around 53,000 and NT about 10,000. These smaller jurisdictions tend to have much lower fine collections, indicating either fewer enforcement efforts or smaller populations contributing to the total fines.</li>
+                  </ul>
+                </div>
+              </div>
+
+              
+
+              <div class="card shadow-sm mt-4">
+                <div class="card-body">
+                  <h6 class="mb-3">Detection Method Analysis</h6>
+                  <p class="small text-muted">Explore fines by detection method across all jurisdictions.</p>
+                  <div id="advChartControls" class="mb-3">
+                    <div class="row g-2">
+                      <div class="col-8">
+                        <label for="advChartMethod" class="form-label small mb-1">Detection Method</label>
+                        <select id="advChartMethod" class="form-select form-select-sm">
+                          <option value="">All Methods</option>
+                          <option value="Police issued">Police issued</option>
+                          <option value="Fixed camera">Fixed camera</option>
+                          <option value="Mobile camera">Mobile camera</option>
+                          <option value="Fixed or mobile camera">Fixed or mobile camera</option>
+                          <option value="Unknown">Unknown</option>
+                        </select>
+                      </div>
+                      <div class="col-4 d-flex align-items-end">
+                        <button id="resetAllBtn" class="btn btn-outline-secondary btn-sm w-100">Reset All</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="advLinePlot" style="min-height: 450px; border: 1px solid #ddd; border-radius: 4px; padding: 10px;"></div>
+
+                  <!-- Key Findings for Line Plot Section -->
+                  <div class="card bg-light mt-3">
+                    <div class="card-body">
+                      <h6 class="mb-2">Key Findings - Detection Method Impact</h6>
+                      <ul class="small mb-0">
+                        <li><strong>Police-Issued Dominance (2008-2019):</strong> Police-issued fines were the primary enforcement method, with relatively stable collection levels across all jurisdictions.</li>
+                        <li><strong>Camera Revolution (2020+):</strong> Fixed and mobile camera detection methods introduced post-2020 dramatically increased fine collections, particularly in NSW and VIC.</li>
+                        <li><strong>Jurisdiction-Specific Adoption:</strong> The timing and scale of camera system implementation varies significantly by jurisdiction, creating distinct patterns in detection method usage.</li>
+                        <li><strong>Peak Collections (2022-2023):</strong> Highest fine collections were recorded during 2022-2023 period, driven primarily by camera-based enforcement across multiple jurisdictions.</li>
+                        <li><strong>Method Distribution:</strong> By 2023, automated detection (camera-based) accounts for majority of collected fines, marking a fundamental shift from traditional police enforcement.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h6 class="mb-3">Visual Theme</h6>
+              <div class="mb-3">
+                <label for="themeSelect" class="form-label small mb-1">Color Scheme</label>
+                <select id="themeSelect" class="form-select form-select-sm">
+                  <option value="default">Default</option>
+                  <option value="sunset">Sunset</option>
+                  <option value="forest">Forest</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small mb-1">Dark Mode</label>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="darkToggle">
+                  <label class="form-check-label" for="darkToggle">Enable</label>
+                </div>
+              </div>
+              <div id="customThemeControls" class="mb-3" style="display:none;">
+                <label class="form-label small mb-1">Custom Colors</label>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <label for="customBg" class="form-label">Background</label>
+                    <input type="color" id="customBg" class="form-control form-control-sm" value="#f8f9fa">
+                  </div>
+                  <div class="col-6">
+                    <label for="customAccent" class="form-label">Accent</label>
+                    <input type="color" id="customAccent" class="form-control form-control-sm" value="#007bff">
+                  </div>
+                  <div class="col-6">
+                    <label for="customMapZero" class="form-label">Map Low</label>
+                    <input type="color" id="customMapZero" class="form-control form-control-sm" value="#e0e7ff">
+                  </div>
+                  <div class="col-6">
+                    <label for="customMapMax" class="form-label">Map High</label>
+                    <input type="color" id="customMapMax" class="form-control form-control-sm" value="#08263a">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Statistics Card -->
+          <div class="card shadow-sm mt-3">
+            <div class="card-body">
+              <h6 class="mb-3">Statistics by Year</h6>
+              <div id="statsContainer">
+                <div class="mb-3">
+                  <small class="text-muted">Selected Year</small>
+                  <h5 id="statsYear" class="mb-0">2024</h5>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted">Total Fines</small>
+                  <h5 id="statsTotalFines" class="mb-0 text-primary">-</h5>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted">Highest Jurisdiction</small>
+                  <h5 id="statsTopJur" class="mb-0 text-success">-</h5>
+                </div>
+                <div class="mb-0">
+                  <small class="text-muted">Year-over-Year Change</small>
+                  <h5 id="statsChange" class="mb-0">-</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jurisdiction Statistics Card -->
+          <div class="card shadow-sm mt-3">
+            <div class="card-body">
+              <h6 class="mb-3">Statistics by Jurisdiction</h6>
+              <div class="mb-3">
+                <label for="jurSelect" class="form-label small mb-1">Select Jurisdiction</label>
+                <select id="jurSelect" class="form-select form-select-sm">
+                  <option value="NSW">NSW</option>
+                  <option value="VIC">VIC</option>
+                  <option value="QLD">QLD</option>
+                  <option value="WA">WA</option>
+                  <option value="SA">SA</option>
+                  <option value="TAS">TAS</option>
+                  <option value="ACT">ACT</option>
+                  <option value="NT">NT</option>
+                </select>
+              </div>
+              <div id="jurStatsContainer">
+                <div class="mb-3">
+                  <small class="text-muted">Jurisdiction</small>
+                  <h5 id="jurStatsName" class="mb-0">NSW</h5>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted">Fines (Selected Year)</small>
+                  <h5 id="jurStatsFines" class="mb-0 text-info">-</h5>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted">Over the Years</small>
+                  <h5 id="jurStatsAvg" class="mb-0 text-warning">-</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center text-muted py-3">
+      Developed by Team — COS30045 Data Visualisation
+    </footer>
+
+    <!-- Bootstrap JS bundle (optional for components) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- D3 (for CSV loading) -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <!-- Page scripts -->
+    <script src="js/choroplethmap.js"></script>
+    <script src="js/interactive-features.js"></script>
+    <script src="js/advanced-chart.js"></script>
+    <!-- Data modal -->
+    <!-- Removed: Data modal for charts (deprecated) -->
+  </body>
+</html>
