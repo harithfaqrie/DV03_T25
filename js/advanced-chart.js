@@ -187,13 +187,13 @@
       .style('opacity', 0)
       .style('pointer-events', 'none');
 
-    // Add invisible overlay for crosshair interaction
-    svg.append('rect')
+    // Add invisible overlay for crosshair interaction (but allow clicks through)
+    const overlay = svg.append('rect')
       .attr('width', w)
       .attr('height', h)
       .attr('transform', `translate(${margin.left},${margin.top})`)
       .attr('fill', 'none')
-      .attr('pointer-events', 'all')
+      .attr('pointer-events', 'none')
       .on('mousemove', function(event) {
         const [mouseX] = d3.pointer(event, this);
         crosshairLine
@@ -204,6 +204,17 @@
       .on('mouseout', function() {
         crosshairLine.style('opacity', 0);
       });
+      
+    // Enable mouse tracking on the main SVG instead
+    svg.on('mousemove', function(event) {
+      const [mouseX] = d3.pointer(event, g.node());
+      crosshairLine
+        .attr('x1', mouseX - margin.left)
+        .attr('x2', mouseX - margin.left)
+        .style('opacity', 1);
+    }).on('mouseout', function() {
+      crosshairLine.style('opacity', 0);
+    });
 
     // Vertical legend at top-right with click interaction
     const legendGroup = svg.append('g')
@@ -256,32 +267,6 @@
         .style('opacity', isHidden ? 0.5 : 1)
         .text(s.label);
     });
-    
-    // Add "Reset All" button below legend
-    const resetBtn = legendGroup.append('g')
-      .attr('transform', `translate(0, ${series.length * 22 + 10})`)
-      .style('cursor', 'pointer')
-      .on('click', function() {
-        hiddenSeries.clear();
-        renderAdvChart();
-      });
-      
-    resetBtn.append('rect')
-      .attr('x', -5)
-      .attr('y', -12)
-      .attr('width', 80)
-      .attr('height', 20)
-      .attr('rx', 3)
-      .attr('fill', '#f0f0f0')
-      .attr('stroke', '#ccc')
-      .attr('stroke-width', 1);
-      
-    resetBtn.append('text')
-      .attr('x', 0)
-      .attr('y', 2)
-      .attr('font-size', '11px')
-      .attr('fill', '#333')
-      .text('Reset All');
   }
 
   // Small floating tooltip
@@ -311,4 +296,13 @@
 
   // Wire controls
   if (advChartMethod) advChartMethod.addEventListener('change', renderAdvChart);
+  
+  // Wire Reset All button
+  const resetAllBtn = document.getElementById('resetAllBtn');
+  if (resetAllBtn) {
+    resetAllBtn.addEventListener('click', function() {
+      hiddenSeries.clear();
+      renderAdvChart();
+    });
+  }
 })();

@@ -213,17 +213,28 @@
       jurSelect.addEventListener('change', (e) => {
         updateJurStats(e.target.value);
       });
-      // Initial update with NSW
-      updateJurStats('NSW');
     }
 
-    // Update jurisdiction stats when year changes
+    // Year slider: default to 2024 and wire updates
     const yearRange = document.getElementById('yearRange');
+    const yearDisplay = document.getElementById('yearDisplay');
     if (yearRange) {
-      yearRange.addEventListener('change', () => {
+      // Force default year to 2024 on load
+      yearRange.value = '2024';
+      if (yearDisplay) yearDisplay.textContent = '2024';
+
+      yearRange.addEventListener('input', (e) => {
+        const yr = parseInt(e.target.value) || 2024;
+        if (yearDisplay) yearDisplay.textContent = String(yr);
+        updateStats(yr);
         const selectedJur = jurSelect ? jurSelect.value : 'NSW';
         updateJurStats(selectedJur);
       });
+
+      // Initial stats/jurisdiction update at 2024
+      updateStats(2024);
+      const initialJur = jurSelect ? jurSelect.value : 'NSW';
+      updateJurStats(initialJur);
     }
 
     // Export Options

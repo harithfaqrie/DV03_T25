@@ -69,15 +69,22 @@
                   <h6 class="mb-3">Detection Method Analysis</h6>
                   <p class="small text-muted">Explore fines by detection method across all jurisdictions.</p>
                   <div id="advChartControls" class="mb-3">
-                    <label for="advChartMethod" class="form-label small mb-1">Detection Method</label>
-                    <select id="advChartMethod" class="form-select form-select-sm">
-                      <option value="">All Methods</option>
-                      <option value="Police issued">Police issued</option>
-                      <option value="Fixed camera">Fixed camera</option>
-                      <option value="Mobile camera">Mobile camera</option>
-                      <option value="Fixed or mobile camera">Fixed or mobile camera</option>
-                      <option value="Unknown">Unknown</option>
-                    </select>
+                    <div class="row g-2">
+                      <div class="col-8">
+                        <label for="advChartMethod" class="form-label small mb-1">Detection Method</label>
+                        <select id="advChartMethod" class="form-select form-select-sm">
+                          <option value="">All Methods</option>
+                          <option value="Police issued">Police issued</option>
+                          <option value="Fixed camera">Fixed camera</option>
+                          <option value="Mobile camera">Mobile camera</option>
+                          <option value="Fixed or mobile camera">Fixed or mobile camera</option>
+                          <option value="Unknown">Unknown</option>
+                        </select>
+                      </div>
+                      <div class="col-4 d-flex align-items-end">
+                        <button id="resetAllBtn" class="btn btn-outline-secondary btn-sm w-100">Reset All</button>
+                      </div>
+                    </div>
                   </div>
                   <div id="advLinePlot" style="min-height: 450px; border: 1px solid #ddd; border-radius: 4px; padding: 10px;"></div>
 
@@ -215,8 +222,8 @@
     <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
     <!-- Page scripts -->
     <script src="js/choroplethmap.js"></script>
-    <script src="js/lineplot.js"></script>
     <script src="js/interactive-features.js"></script>
+    <script src="js/advanced-chart.js"></script>
     <!-- Data modal -->
     <!-- Removed: Data modal for charts (deprecated) -->
   </body>
