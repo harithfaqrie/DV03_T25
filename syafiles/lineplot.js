@@ -318,81 +318,116 @@
       renderSummary();
     }
 
-    // ---------------------- SUMMARY PANEL ----------------------
-    function renderSummary() {
-      const fmt = d3.format(",");
+   // ---------------------- SUMMARY PANEL ----------------------
+function renderSummary() {
+  const fmt = d3.format(",");
 
-      const totalAll = d3.sum(raw, d => d._value);
-      const selectedMethod = [...active][0];
+  const totalAll = d3.sum(raw, d => d._value);
+  const selectedMethod = [...active][0];
 
-      const selectedTotal =
-        selectedMethod === "All"
-          ? d3.sum(origPlotData[0].values, v => v.value)
-          : d3.sum(raw, d => d[detectCol] === selectedMethod ? d._value : 0);
+  const selectedTotal =
+    selectedMethod === "All"
+      ? d3.sum(origPlotData[0].values, v => v.value)
+      : d3.sum(raw, d => d[detectCol] === selectedMethod ? d._value : 0);
 
-      const totals = origPlotData
-        .filter(s => s.key !== "All")
-        .map(s => ({
-          key: s.key,
-          total: d3.sum(s.values, v => v.value),
-          color: s.color
-        }))
-        .sort((a, b) => b.total - a.total);
+  const totals = origPlotData
+    .filter(s => s.key !== "All")
+    .map(s => ({
+      key: s.key,
+      total: d3.sum(s.values, v => v.value),
+      color: s.color
+    }))
+    .sort((a, b) => b.total - a.total);
 
-      const top = totals[0];
+  const top = totals[0];
 
-      panel.html("");
+  panel.html("");
 
-      const wrap = panel.append("div")
-        .style("display", "flex")
-        .style("gap", "48px")
-        .style("justify-content", "center")
-        .style("padding", "8px 4px");
+  const wrap = panel.append("div")
+    .style("display", "flex")
+    .style("gap", "48px")
+    .style("justify-content", "center")
+    .style("padding", "8px 4px");
 
-      // Total (All Groups)
-      const left = wrap.append("div").style("text-align", "center");
-      left.append("div")
-        .style("font-size", "28px")
-        .style("font-weight", "800")
-        .style("color", "#0f172a")
-        .text(fmt(totalAll));
-      left.append("div")
-        .style("color", "#64748b")
-        .style("font-size", "16px")
-        .style("font-weight", "600")
-        .text("Total fines (all groups)");
+  // Total (All Groups)
+  const left = wrap.append("div").style("text-align", "center");
+  left.append("div")
+    .style("font-size", "28px")
+    .style("font-weight", "800")
+    .style("color", "#0f172a")
+    .text(fmt(totalAll));
+  left.append("div")
+    .style("color", "#64748b")
+    .style("font-size", "16px")
+    .style("font-weight", "600")
+    .text("Total fines (all groups)");
 
-      // Selected
-      const mid = wrap.append("div").style("text-align", "center");
-      mid.append("div")
-        .style("font-size", "28px")
-        .style("font-weight", "800")
-        .style("color", "#2563eb")
-        .text(fmt(selectedTotal));
-      mid.append("div")
-        .style("color", "#64748b")
-        .text("Selected method");
+  // Selected
+  const mid = wrap.append("div").style("text-align", "center");
+  mid.append("div")
+    .style("font-size", "28px")
+    .style("font-weight", "800")
+    .style("color", "#2563eb")
+    .text(fmt(selectedTotal));
+  mid.append("div")
+    .style("color", "#64748b")
+    .text("Selected method");
 
-      // Top method
-      const right = wrap.append("div").style("text-align", "center");
-      right.append("div")
-        .style("font-size", "28px")
-        .style("font-weight", "800")
-        .style("color", top.color)
-        .text(fmt(top.total));
-      right.append("div")
-        .style("color", "#64748b")
-        .text(`Top: ${top.key}`);
-        const darkToggle = document.getElementById("lp-dark-toggle");
-if (darkToggle) {
-  darkToggle.addEventListener("change", () => {
-    document.body.classList.toggle("dark-theme", darkToggle.checked);
-    render();
-  });
+  // Top method
+  const right = wrap.append("div").style("text-align", "center");
+  right.append("div")
+    .style("font-size", "28px")
+    .style("font-weight", "800")
+    .style("color", top.color)
+    .text(fmt(top.total));
+  right.append("div")
+    .style("color", "#64748b")
+    .text(`Top: ${top.key}`);
+
+  // Dark theme toggle
+  const darkToggle = document.getElementById("lp-dark-toggle");
+  if (darkToggle) {
+    darkToggle.addEventListener("change", () => {
+      document.body.classList.toggle("dark-theme", darkToggle.checked);
+      render();
+    });
+  }
+}  
+
+/* ------------------ LEGEND (OUTSIDE summary function) ------------------ */
+function renderLegend() {
+  const legend = d3.select("#lp-legend");
+  legend.html("");
+
+  legend
+    .style("display", "flex")
+    .style("justify-content", "center")
+    .style("gap", "20px")
+    .style("margin-top", "15px")
+    .style("margin-bottom", "10px");
+
+  const items = legend.selectAll(".lp-leg-item")
+    .data(origPlotData)
+    .enter()
+    .append("div")
+    .attr("class", "lp-leg-item")
+    .style("display", "flex")
+    .style("align-items", "center")
+    .style("gap", "6px");
+
+  items.append("div")
+    .style("width", "14px")
+    .style("height", "14px")
+    .style("background", d => d.color)
+    .style("border-radius", "3px");
+
+  items.append("span")
+    .style("font-size", "14px")
+    .style("font-weight", "600")
+    .text(d => d.key);
 }
-    }
+
+// Call legend AFTER rendering
+renderLegend();
   });
-})();
-
-
-
+} )();
