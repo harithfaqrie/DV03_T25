@@ -66,7 +66,7 @@ body {
 
 /* Dark mode specific adjustments */
 .theme-dark .navbar {
-  background-color: var(--card) !important;
+  background-color: #1f1f23 !important;
 }
 
 .theme-dark .form-control,
@@ -100,7 +100,7 @@ body {
    HEADER STYLES
    =========================== */
 nav.navbar {
-  background-color: var(--card) !important;
+  background-color: #1f1f23 !important;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   padding: 1rem 2rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -109,11 +109,11 @@ nav.navbar {
 .navbar-brand {
   font-weight: 700;
   font-size: 1.5rem;
-  color: var(--text) !important;
+  color: #ffffff !important;
 }
 
 .navbar-nav .nav-link {
-  color: var(--text) !important;
+  color: #ffffff !important;
   font-weight: 500;
   margin: 0 0.5rem;
   transition: color 0.2s ease;
@@ -121,10 +121,12 @@ nav.navbar {
 
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link.active {
-  color: var(--accent) !important;
+  color: #ffffff !important;
+  opacity: 0.9;
 }
 
 .theme-dark nav.navbar {
+  background-color: #1f1f23 !important;
   border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -132,8 +134,8 @@ nav.navbar {
    FOOTER STYLES
    =========================== */
 footer {
-  background-color: var(--card);
-  color: var(--text);
+  background-color: #1f1f23;
+  color: #c7c7c7;
   padding: 2rem 0;
   margin-top: 3rem;
   border-top: 1px solid rgba(0, 0, 0, 0.05);
@@ -142,18 +144,18 @@ footer {
 footer h5 {
   font-weight: 700;
   margin-bottom: 1rem;
-  color: var(--text);
+  color: #c7c7c7;
 }
 
 footer p,
 footer a {
-  color: var(--muted);
+  color: #c7c7c7;
   text-decoration: none;
   font-size: 0.9rem;
 }
 
 footer a:hover {
-  color: var(--accent);
+  color: #ffffff;
   text-decoration: underline;
 }
 
@@ -162,6 +164,7 @@ footer .list-unstyled li {
 }
 
 .theme-dark footer {
+  background-color: #1f1f23;
   border-top-color: rgba(255, 255, 255, 0.1);
 }
 

@@ -9,10 +9,17 @@
     font-family: "Inter", Arial, sans-serif;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
-    background: #f5f7fb;
-    color: #222;
-    line-height: 1.6;
+  background: #f5f7fb;
+  color: #222;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 /* ------------------------------------------------------
@@ -36,6 +43,7 @@ body {
     font-size: 1.1rem;
     font-weight: 700;
     letter-spacing: 0.5px;
+    text-decoration: none;
 }
 
 .nav-right a {
@@ -65,14 +73,14 @@ body {
 .nav-right .dropdown-content {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
+  top: 100%; /* remove hover gap so menu stays open while moving cursor */
   left: 0;
-  min-width: 180px;
+  min-width: 200px;
   background: #fff;
   border: 1px solid rgba(0,0,0,0.08);
   box-shadow: 0 8px 20px rgba(11,22,38,0.06);
   border-radius: 6px;
-  padding: 6px 0;
+  padding: 10px 0; /* larger click target */
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 160ms ease, transform 160ms ease;
@@ -121,7 +129,7 @@ body {
 /* ensure links inside dropdown are easy to click */
 .nav-right .dropdown-content a {
   display: block;
-  padding: 8px 12px;
+  padding: 10px 14px; /* bigger tap target */
   color: #0f172a;
   font-weight: 600;
   text-decoration: none;
@@ -165,16 +173,17 @@ body {
 ------------------------------------------------------- */
 
 .home-container {
-    display: flex;
-    justify-content: space-between;
-    padding: 80px 60px;
-    gap: 60px;
+  display: flex;
+  justify-content: space-between;
+  padding: 80px 60px;
+  gap: 60px;
+  flex: 1; /* fills vertical space so footer stays at bottom */
 }
 
 .home-intro {
-    flex: 1;
-    text-align: center;
-    padding-top: 40px;
+  flex: 1;
+  text-align: center;
+  padding: 60px 24px; /* extra breathing room */
 }
 
 .home-logo {
@@ -187,9 +196,10 @@ body {
 }
 
 .home-intro h2 {
-    margin-bottom: 15px;
-    font-size: 1.8rem;
-    color: #1f1f23;
+  margin-bottom: 18px;
+  font-size: 2.1rem; /* larger headline */
+  font-weight: 800;  /* bolder emphasis */
+  color: #1f1f23;
 }
 
 .home-button {
@@ -205,7 +215,9 @@ body {
 }
 
 .home-button:hover {
-    background: #3a3a40;
+  background: #0e1116;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .home-preview {
@@ -235,6 +247,7 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
   margin-top: 18px;
+  align-items: stretch; /* ensure cards align evenly */
 }
 
 .preview-card{
@@ -246,6 +259,7 @@ body {
   flex-direction: column;
   gap: 10px;
   align-items: start;
+  height: 100%; /* fill grid cell height */
   transition: transform .14s ease, box-shadow .14s ease;
 }
 
@@ -274,6 +288,7 @@ body {
   font-size: 0.92rem;
   margin: 0;
   min-height: 42px;
+  flex: 1; /* push CTA to bottom */
 }
 
 /* CTA button style */
@@ -289,6 +304,7 @@ body {
   align-self: stretch;
   text-align: center;
   transition: 0.2s ease;
+  margin-top: auto; /* sit at bottom of card */
 }
 
 .btn:hover{
@@ -408,7 +424,7 @@ body {
 footer {
     background: #1f1f23;
     padding: 30px;
-    margin-top: 50px;
+  margin-top: auto; /* stick to bottom when content is short */
     text-align: center;
     color: #c7c7c7;
     font-size: 0.9rem;

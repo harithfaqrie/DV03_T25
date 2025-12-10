@@ -302,6 +302,10 @@
   if (resetAllBtn) {
     resetAllBtn.addEventListener('click', function() {
       hiddenSeries.clear();
+      // Reset detection method dropdown to "All Methods"
+      if (advChartMethod) {
+        advChartMethod.value = '';
+      }
       renderAdvChart();
     });
   }

@@ -36,6 +36,7 @@ body {
     font-size: 1.1rem;
     font-weight: 700;
     letter-spacing: 0.5px;
+    text-decoration: none;
 }
 
 .nav-right a {
@@ -65,14 +66,14 @@ body {
 .nav-right .dropdown-content {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
+  top: 100%; /* remove hover gap so menu stays open while moving cursor */
   left: 0;
-  min-width: 180px;
+  min-width: 200px;
   background: #fff;
   border: 1px solid rgba(0,0,0,0.08);
   box-shadow: 0 8px 20px rgba(11,22,38,0.06);
   border-radius: 6px;
-  padding: 6px 0;
+  padding: 10px 0; /* larger click target */
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 160ms ease, transform 160ms ease;
@@ -121,7 +122,7 @@ body {
 /* ensure links inside dropdown are easy to click */
 .nav-right .dropdown-content a {
   display: block;
-  padding: 8px 12px;
+  padding: 10px 14px; /* bigger tap target */
   color: #0f172a;
   font-weight: 600;
   text-decoration: none;
