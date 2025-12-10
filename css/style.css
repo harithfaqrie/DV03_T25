@@ -96,3 +96,72 @@ body {
   background: linear-gradient(180deg, var(--card), #fbfdff);
 }
 
+/* ===========================
+   HEADER STYLES
+   =========================== */
+nav.navbar {
+  background-color: var(--card) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text) !important;
+}
+
+.navbar-nav .nav-link {
+  color: var(--text) !important;
+  font-weight: 500;
+  margin: 0 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--accent) !important;
+}
+
+.theme-dark nav.navbar {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===========================
+   FOOTER STYLES
+   =========================== */
+footer {
+  background-color: var(--card);
+  color: var(--text);
+  padding: 2rem 0;
+  margin-top: 3rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+footer h5 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+footer p,
+footer a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+footer a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+footer .list-unstyled li {
+  margin-bottom: 0.5rem;
+}
+
+.theme-dark footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
