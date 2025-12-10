@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Total Fines by Detection Method — Line Plot</title>
+
+  <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/alisyamain.css"/>
+  <link rel="stylesheet" href="css/alisyastyles.css">
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR-->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="index.html" class="nav-logo">Home</a>
+    </div>
+
+    <div class="nav-right">
+        <div class="dropdown">
+            <button class="dropbtn">Dashboard ▼</button>
+            <div class="dropdown-content">
+                <a href="choropleth.html">Choropleth Map</a>
+                <a href="lineplot.html">Line Plot Chart</a>
+                <a href="barchart.html">Bar Chart</a>
+                <a href="columnchart.html">Column Stacked Chart</a>
+            </div>
+        </div>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<main class="dashboard-page">
+  <h1>Mobile Phone Use Fines by Detection Method</h1>
+
+  <div class="chart-card">
+    <h2>How have mobile phone use fines changed from 2008–2024, and how does this trend vary across different detection methods?</h2>
+
+    <div class="lp-layout">
+      <div class="lp-main">
+
+        <!-- SUMMARY PANEL (auto-filled by JS) -->
+        <div id="lp-panel" class="lp-summary"></div>
+
+        <!-- CONTROLS (dropdown + dark mode + reset) -->
+        <div id="lp-controls" class="lp-controls-box"></div>
+
+        <!-- LINE PLOT -->
+        <div id="lineplot" class="chart-placeholder">[ D3.js LINE PLOT ]</div>
+
+        <!-- DARK THEME BELOW CHART -->
+        <div class="lp-dark-toggle-wrap">
+            <label class="lp-dark-label">
+                <input type="checkbox" id="lp-dark-toggle">
+                Dark theme
+            </label>
+        </div>
+        <div id="lp-legend" class="lp-legend"></div>
+        <!-- DARK THEME TOGGLE ELEMENT -->
+        <div id="lp-theme"></div>
+
+        <!-- INSERT LEGEND HERE -->
+        <div id="lp-legend" class="lp-legend"></div>
+
+        <!-- NOTES -->
+        <div id="lp-notes" class="lp-notes"></div>
+
+
+
+       <!-- NOTES & CONTEXT -->
+<div id="lp-notes" class="lp-notes">
+    <div class="notes-header">
+        <div class="notes-title">Notes & Context</div>
+    </div>
+
+    <div class="notes-body">
+        <p>
+            This line chart compares total fines across different detection methods from 2008 to 2024.
+            Use the <strong>Detection method</strong> selector to focus on a single method and 
+            the <strong>Reset View</strong> button to restore the full chart.
+        </p>
+        <p>
+            The summary values above the chart update automatically to show the 
+            <strong>Total fines</strong>, <strong>Selected method</strong>, 
+            and the <strong>Top method</strong> based on total fines across all years.
+        </p>
+    </div>
+</div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>COS30045 Data Visualisation Project (Group 25)</p>
+  <p>By Alisya, Rasyidah, Harith</p>
+  <p>© 2025 Data Visualisation. All rights reserved.</p>
+</footer>
+
+<script src="js/lineplot.js"></script>
+</body>
+</html>
